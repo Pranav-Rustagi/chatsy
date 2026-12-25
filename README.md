@@ -18,4 +18,8 @@ A real-time chat application.
 pnpm install
 pnpm dev
 pnpm build
+pnpm lint
+pnpm test
+pnpm format
+pnpm format:check
 ```
