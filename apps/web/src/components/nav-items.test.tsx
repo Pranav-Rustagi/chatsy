@@ -6,10 +6,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 const pathname = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ usePathname: pathname }));
 
-function renderNav() {
+function renderNav(bottom = false) {
   render(
     <TooltipProvider>
-      <NavItems />
+      <NavItems bottom={bottom} />
     </TooltipProvider>,
   );
 }
@@ -64,4 +64,23 @@ it("keeps Chats active inside a conversation", () => {
     "aria-current",
     "page",
   );
+});
+
+it("shows captions in the mobile bottom bar only", () => {
+  renderNav(true);
+  expect(screen.getByRole("link", { name: "Chats" })).toHaveTextContent(
+    "Chats",
+  );
+  expect(screen.getByRole("link", { name: "Settings" })).toHaveTextContent(
+    "Settings",
+  );
+  const viora = screen.getByLabelText("Viora, coming soon");
+  expect(viora).toHaveTextContent("Viora · Soon");
+  expect(viora).toHaveAttribute("aria-disabled", "true");
+});
+
+it("keeps the desktop rail icon-only", () => {
+  renderNav();
+  expect(screen.getByRole("link", { name: "Chats" })).toHaveTextContent("");
+  expect(screen.getByLabelText("Viora, coming soon")).toHaveTextContent("");
 });

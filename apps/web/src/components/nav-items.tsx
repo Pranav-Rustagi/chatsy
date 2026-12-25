@@ -30,9 +30,17 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
         const active =
           href !== undefined &&
           (pathname === href || pathname.startsWith(`${href}/`));
-        const base =
-          "inline-flex size-12 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring";
+        const base = cn(
+          "inline-flex items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          bottom ? "min-h-14 min-w-20 flex-col gap-0.5 px-2 py-1" : "size-12",
+        );
         const icon = <Icon className="size-6" aria-hidden />;
+        const caption = (text: string) =>
+          bottom && (
+            <span className="text-[11px] leading-none" aria-hidden>
+              {text}
+            </span>
+          );
 
         return (
           <li key={label}>
@@ -51,6 +59,7 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
                     )}
                   >
                     {icon}
+                    {caption(label)}
                   </Link>
                 </TooltipTrigger>
               ) : (
@@ -62,6 +71,7 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
                     className={cn(base, "cursor-not-allowed opacity-50")}
                   >
                     {icon}
+                    {caption(`${label} · Soon`)}
                   </span>
                 </TooltipTrigger>
               )}
