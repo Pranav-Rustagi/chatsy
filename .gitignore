@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+dist
+coverage
+.env*
+!.env.example
+*.log
+.DS_Store
+.turbo
+*.tsbuildinfo
+.vercel
+PLAN.md
+datamodels.dbml
+next-env.d.ts
