@@ -20,22 +20,31 @@ it("renders rail, sidebar and pane slots", () => {
   segment.mockReturnValue(null);
   renderShell();
   expect(screen.getByRole("navigation")).toHaveTextContent("rail");
-  expect(screen.getByRole("complementary")).toHaveTextContent("sidebar");
-  expect(screen.getByRole("main")).toHaveTextContent("pane");
+  expect(screen.getAllByRole("main")).toHaveLength(1);
+  expect(
+    screen.getByRole("region", { name: "Conversations" }),
+  ).toHaveTextContent("sidebar");
+  expect(screen.getByRole("region", { name: "Chat" })).toHaveTextContent(
+    "pane",
+  );
 });
 
 it("shows the list on mobile when no chat is selected", () => {
   segment.mockReturnValue(null);
   renderShell();
-  expect(screen.getByRole("complementary")).toHaveClass("flex");
-  expect(screen.getByRole("main")).toHaveClass("hidden");
+  expect(screen.getByRole("region", { name: "Conversations" })).toHaveClass(
+    "flex",
+  );
+  expect(screen.getByRole("region", { name: "Chat" })).toHaveClass("hidden");
 });
 
 it("shows the pane on mobile when a chat is selected", () => {
   segment.mockReturnValue("abc");
   renderShell();
-  expect(screen.getByRole("complementary")).toHaveClass("hidden");
-  expect(screen.getByRole("main")).toHaveClass("flex");
+  expect(screen.getByRole("region", { name: "Conversations" })).toHaveClass(
+    "hidden",
+  );
+  expect(screen.getByRole("region", { name: "Chat" })).toHaveClass("flex");
 });
 
 it("links the mobile back control to the chat list", () => {
