@@ -8,6 +8,8 @@ export default function ChatsLayout({ children }: LayoutProps<"/chats">) {
       <AppShell
         rail={<NavItems />}
         mobileNav={<NavItems bottom />}
+        sidebarLabel="Conversations"
+        paneLabel="Chat"
         sidebar={
           <header className="flex h-14 shrink-0 items-center border-b border-border px-4">
             <h1 className="text-lg font-semibold">Chats</h1>
