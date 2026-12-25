@@ -8,7 +8,12 @@ vi.mock("next/navigation", () => ({ useSelectedLayoutSegment: segment }));
 
 function renderShell() {
   render(
-    <AppShell rail={<span>rail</span>} sidebar={<span>sidebar</span>}>
+    <AppShell
+      rail={<span>rail</span>}
+      sidebar={<span>sidebar</span>}
+      sidebarLabel="Conversations"
+      paneLabel="Chat"
+    >
       <span>pane</span>
     </AppShell>,
   );
@@ -27,6 +32,22 @@ it("renders rail, sidebar and pane slots", () => {
   expect(screen.getByRole("region", { name: "Chat" })).toHaveTextContent(
     "pane",
   );
+});
+
+it("leaves the pane unnamed when no pane label is given", () => {
+  segment.mockReturnValue(null);
+  render(
+    <AppShell
+      rail={<span>rail</span>}
+      sidebar={<span>sidebar</span>}
+      sidebarLabel="Settings"
+    >
+      <span>pane</span>
+    </AppShell>,
+  );
+  expect(screen.getByRole("region", { name: "Settings" })).toBeInTheDocument();
+  expect(screen.getAllByRole("region")).toHaveLength(1);
+  expect(screen.queryByRole("region", { name: "Conversations" })).toBeNull();
 });
 
 it("shows the list on mobile when no chat is selected", () => {

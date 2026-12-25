@@ -8,6 +8,8 @@ type AppShellProps = {
   rail: ReactNode;
   mobileNav?: ReactNode;
   sidebar: ReactNode;
+  sidebarLabel: string;
+  paneLabel?: string;
   children: ReactNode;
 };
 
@@ -15,6 +17,8 @@ export function AppShell({
   rail,
   mobileNav,
   sidebar,
+  sidebarLabel,
+  paneLabel,
   children,
 }: AppShellProps) {
   const paneOpen = useSelectedLayoutSegment() !== null;
@@ -29,7 +33,7 @@ export function AppShell({
       </nav>
       <main className="flex min-h-0 min-w-0 flex-1">
         <section
-          aria-label="Conversations"
+          aria-label={sidebarLabel}
           className={cn(
             "min-w-0 flex-1 flex-col overflow-y-auto border-r border-border bg-card md:flex md:w-[400px] md:flex-none",
             paneOpen ? "hidden" : "flex",
@@ -38,7 +42,7 @@ export function AppShell({
           {sidebar}
         </section>
         <section
-          aria-label="Chat"
+          aria-label={paneLabel}
           className={cn(
             "min-w-0 flex-1 flex-col overflow-y-auto bg-background md:flex",
             paneOpen ? "flex" : "hidden",

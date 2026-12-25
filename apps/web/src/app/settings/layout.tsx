@@ -8,6 +8,7 @@ export default function SettingsLayout({ children }: LayoutProps<"/settings">) {
       <AppShell
         rail={<NavItems />}
         mobileNav={<NavItems bottom />}
+        sidebarLabel="Settings"
         sidebar={
           <header className="flex h-14 shrink-0 items-center border-b border-border px-4">
             <h1 className="text-lg font-semibold">Settings</h1>
