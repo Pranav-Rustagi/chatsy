@@ -6,15 +6,21 @@ import { cn } from "@/lib/utils";
 
 type AppShellProps = {
   rail: ReactNode;
+  mobileNav?: ReactNode;
   sidebar: ReactNode;
   children: ReactNode;
 };
 
-export function AppShell({ rail, sidebar, children }: AppShellProps) {
+export function AppShell({
+  rail,
+  mobileNav,
+  sidebar,
+  children,
+}: AppShellProps) {
   const paneOpen = useSelectedLayoutSegment() !== null;
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground md:flex-row">
       <nav
         aria-label="Primary"
         className="hidden w-16 shrink-0 flex-col overflow-y-auto border-r border-border bg-card md:flex"
@@ -41,6 +47,14 @@ export function AppShell({ rail, sidebar, children }: AppShellProps) {
           {children}
         </section>
       </main>
+      {mobileNav && !paneOpen && (
+        <nav
+          aria-label="Primary"
+          className="shrink-0 border-t border-border bg-card md:hidden"
+        >
+          {mobileNav}
+        </nav>
+      )}
     </div>
   );
 }
