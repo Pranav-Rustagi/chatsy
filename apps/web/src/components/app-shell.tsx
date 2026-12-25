@@ -6,24 +6,34 @@ import { cn } from "@/lib/utils";
 
 type AppShellProps = {
   rail: ReactNode;
+  mobileNav?: ReactNode;
   sidebar: ReactNode;
+  sidebarLabel: string;
+  paneLabel?: string;
   children: ReactNode;
 };
 
-export function AppShell({ rail, sidebar, children }: AppShellProps) {
+export function AppShell({
+  rail,
+  mobileNav,
+  sidebar,
+  sidebarLabel,
+  paneLabel,
+  children,
+}: AppShellProps) {
   const paneOpen = useSelectedLayoutSegment() !== null;
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground md:flex-row">
       <nav
         aria-label="Primary"
         className="hidden w-16 shrink-0 flex-col overflow-y-auto border-r border-border bg-card md:flex"
       >
         {rail}
       </nav>
-      <main className="flex min-w-0 flex-1">
+      <main className="flex min-h-0 min-w-0 flex-1">
         <section
-          aria-label="Conversations"
+          aria-label={sidebarLabel}
           className={cn(
             "min-w-0 flex-1 flex-col overflow-y-auto border-r border-border bg-card md:flex md:w-[400px] md:flex-none",
             paneOpen ? "hidden" : "flex",
@@ -32,7 +42,7 @@ export function AppShell({ rail, sidebar, children }: AppShellProps) {
           {sidebar}
         </section>
         <section
-          aria-label="Chat"
+          aria-label={paneLabel}
           className={cn(
             "min-w-0 flex-1 flex-col overflow-y-auto bg-background md:flex",
             paneOpen ? "flex" : "hidden",
@@ -41,6 +51,14 @@ export function AppShell({ rail, sidebar, children }: AppShellProps) {
           {children}
         </section>
       </main>
+      {mobileNav && !paneOpen && (
+        <nav
+          aria-label="Primary"
+          className="shrink-0 border-t border-border bg-card md:hidden"
+        >
+          {mobileNav}
+        </nav>
+      )}
     </div>
   );
 }
