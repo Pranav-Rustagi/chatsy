@@ -8,9 +8,9 @@ export default async function LoginPage() {
   const t = await getTranslations("login");
 
   return (
-    <main className="flex flex-1 p-3 md:p-4">
+    <main className="flex flex-1 items-center justify-center p-4">
       <EmptyState
-        className="rounded-[28px] bg-card"
+        className="w-full max-w-md flex-none rounded-pane bg-card py-12"
         icon={LogIn}
         title={t("title")}
         description={t("description")}

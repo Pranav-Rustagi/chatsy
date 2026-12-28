@@ -3,7 +3,7 @@
     "name": "Chatsy",
     "shortName": "Chatsy",
     "description": "A real-time chat application.",
-    "loading": "Loading {name}"
+    "loading": "Loading {name}…"
   },
   "nav": {
     "primary": "Primary",
@@ -17,7 +17,7 @@
   "common": {
     "backToChats": "Back to chats",
     "tryAgain": "Try again",
-    "loading": "Loading",
+    "loading": "Loading…",
     "close": "Close",
     "toggleTheme": "Toggle theme"
   },
@@ -45,17 +45,17 @@
     "emptyDescription": "Start a new chat to see it here.",
     "selectTitle": "Select a chat",
     "selectDescription": "Choose a conversation to start messaging.",
-    "loading": "Loading chat"
+    "loading": "Loading chat…"
   },
   "requests": {
     "title": "Requests",
     "emptyTitle": "No message requests",
     "emptyDescription": "Messages from people you have not chatted with appear here.",
-    "loading": "Loading request"
+    "loading": "Loading request…"
   },
   "settings": {
     "title": "Settings",
-    "loading": "Loading settings",
+    "loading": "Loading settings…",
     "emptyTitle": "Nothing to configure yet",
     "emptyDescription": "Settings will appear here soon."
   },
@@ -64,7 +64,7 @@
       "title": "Create your account",
       "description": "Sign up with your email and a password.",
       "submit": "Create account",
-      "submitting": "Creating account",
+      "submitting": "Creating account…",
       "haveAccount": "Already have an account?",
       "signIn": "Sign in"
     },
@@ -87,7 +87,7 @@
       "description": "Enter the 6-digit code we sent to {email}.",
       "label": "Verification code",
       "submit": "Verify",
-      "submitting": "Verifying",
+      "submitting": "Verifying…",
       "resend": "Resend code",
       "resendIn": "Resend code in {seconds}s",
       "resent": "A new code was sent.",

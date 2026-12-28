@@ -9,16 +9,16 @@ export function BrandLogo() {
     <Link
       href="/chats"
       aria-label={t("name")}
-      className="mt-2 inline-flex size-11 shrink-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex size-10 shrink-0 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Image
         src="/icons/icon.svg"
         alt=""
-        width={44}
-        height={44}
+        width={40}
+        height={40}
         unoptimized
         priority
-        className="size-11"
+        className="size-10"
       />
     </Link>
   );

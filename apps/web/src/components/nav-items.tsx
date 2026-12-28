@@ -35,13 +35,13 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
           href !== undefined &&
           (pathname === href || pathname.startsWith(`${href}/`));
         const base = cn(
-          "group flex flex-col items-center gap-1 rounded-2xl text-[11.5px] leading-none font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "group flex flex-col items-center gap-1 rounded-control text-[11.5px] leading-none font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
           bottom ? "min-h-14 w-full min-w-0 justify-center px-1" : "w-[68px]",
         );
         const icon = (active: boolean) => (
           <span
             className={cn(
-              "flex items-center justify-center rounded-2xl transition-colors",
+              "flex items-center justify-center rounded-control transition-colors",
               bottom ? "h-8 w-14" : "size-11",
               active
                 ? "bg-primary text-primary-foreground"

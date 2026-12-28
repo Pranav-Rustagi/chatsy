@@ -88,17 +88,19 @@ export function OtpForm({ email, onChangeEmail }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
-      <div className="grid gap-1">
+    <form onSubmit={onSubmit} noValidate className="grid gap-3">
+      <div className="mb-2 grid gap-1">
         <h1 className="text-2xl font-semibold">{t("otp.title")}</h1>
         <p className="text-sm text-muted-foreground">
           {t("otp.description", { email })}
         </p>
       </div>
-      <div className="grid gap-2">
+      <div className="grid gap-1.5">
         <Label htmlFor="otp">{t("otp.label")}</Label>
         <Input
           id="otp"
+          name="otp"
+          spellCheck={false}
           inputMode="numeric"
           autoComplete="one-time-code"
           maxLength={OTP_LENGTH}
@@ -109,10 +111,10 @@ export function OtpForm({ email, onChangeEmail }: Props) {
           }
           aria-invalid={error ? true : undefined}
           aria-describedby="otp-error"
-          className="text-center font-mono text-lg tracking-[0.5em]"
+          className="pl-[0.5em] text-center font-mono text-lg tracking-[0.5em]"
         />
         <FieldError id="otp-error" message={error} />
-        <p role="status" aria-live="polite" className="min-h-4 text-sm">
+        <p role="status" aria-live="polite" className="text-sm">
           {info}
         </p>
       </div>

@@ -29,7 +29,7 @@ export function EmptyState({
       )}
     >
       {Icon && (
-        <span className="mb-2 flex size-[72px] items-center justify-center rounded-3xl bg-muted text-muted-foreground">
+        <span className="mb-2 flex size-[72px] items-center justify-center rounded-tile bg-muted text-muted-foreground">
           <Icon className="size-8" strokeWidth={1.75} aria-hidden />
         </span>
       )}
@@ -85,7 +85,7 @@ function SkeletonRows({ rows = 6 }: { rows?: number }) {
 export function ListSkeleton({ label }: { label?: string }) {
   const t = useTranslations("common");
   return (
-    <div role="status" aria-live="polite" className="flex flex-col gap-1 p-2">
+    <div role="status" aria-live="polite" className="flex flex-col gap-1 p-3">
       <span className="sr-only">{label ?? t("loading")}</span>
       <SkeletonRows />
     </div>
@@ -109,7 +109,7 @@ export function PaneSkeleton({ label }: { label?: string }) {
         <Skeleton className="size-9 rounded-full" />
         <Skeleton className="h-4 w-32" />
       </div>
-      <div aria-hidden className="flex flex-1 flex-col gap-3 p-4">
+      <div aria-hidden className="flex flex-1 flex-col gap-3 p-5">
         <Skeleton className="h-10 w-2/3" />
         <Skeleton className="ml-auto h-10 w-1/2" />
         <Skeleton className="h-10 w-3/5" />
@@ -130,18 +130,18 @@ export function ShellFallback() {
       <div aria-hidden className="hidden w-20 shrink-0 md:block" />
       <div
         aria-hidden
-        className="flex min-w-0 flex-1 flex-col bg-card md:w-[360px] md:flex-none md:rounded-[28px] lg:w-[400px]"
+        className="flex min-w-0 flex-1 flex-col bg-card md:w-[320px] md:flex-none md:rounded-pane lg:w-[400px]"
       >
         <div className="flex h-16 items-center border-b border-border px-5">
           <Skeleton className="h-5 w-24" />
         </div>
-        <div className="flex flex-col gap-1 p-2">
+        <div className="flex flex-col gap-1 p-3">
           <SkeletonRows />
         </div>
       </div>
       <div
         aria-hidden
-        className="hidden flex-1 rounded-[28px] bg-card md:block"
+        className="hidden flex-1 rounded-pane bg-card md:block"
       />
     </div>
   );

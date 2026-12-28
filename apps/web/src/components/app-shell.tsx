@@ -34,17 +34,17 @@ export function AppShell({
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-foreground md:flex-row md:gap-3 md:p-3 md:pl-0">
       <nav
         aria-label={t("primary")}
-        className="hidden w-20 shrink-0 flex-col items-center gap-4 overflow-y-auto py-1 md:flex"
+        className="hidden w-20 shrink-0 flex-col items-center gap-4 overflow-y-auto pt-3 md:flex"
       >
         <BrandLogo />
         <div className="flex-1">{rail}</div>
-        <ThemeToggle className="size-11 rounded-2xl text-muted-foreground hover:bg-hover" />
+        <ThemeToggle className="size-11 rounded-control text-muted-foreground hover:bg-hover" />
       </nav>
       <main className="group/shell flex min-h-0 min-w-0 flex-1 md:gap-3">
         <section
           aria-label={sidebarLabel}
           className={cn(
-            "min-w-0 flex-1 flex-col overflow-y-auto bg-card group-has-[[data-pane-state]]/shell:max-md:hidden md:flex md:w-[360px] md:flex-none md:rounded-[28px] md:shadow-[0_1px_2px_rgb(0_0_0/.04)] lg:w-[400px]",
+            "min-w-0 flex-1 flex-col overflow-y-auto bg-card group-has-[[data-pane-state]]/shell:max-md:hidden md:flex md:w-[320px] md:flex-none md:rounded-pane lg:w-[400px]",
             paneOpen ? "hidden" : "flex",
           )}
         >
@@ -53,7 +53,7 @@ export function AppShell({
         <section
           aria-label={paneLabel}
           className={cn(
-            "min-w-0 flex-1 flex-col overflow-y-auto bg-card md:flex md:rounded-[28px] md:shadow-[0_1px_2px_rgb(0_0_0/.04)]",
+            "min-w-0 flex-1 flex-col overflow-y-auto bg-card md:flex md:rounded-pane",
             paneOpen ? "flex" : "hidden has-[[data-pane-state]]:flex",
           )}
         >

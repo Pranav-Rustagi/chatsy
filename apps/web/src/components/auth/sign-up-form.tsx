@@ -81,17 +81,19 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
   const strengthKey = (["weak", "fair", "strong"] as const)[strength];
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
-      <div className="grid gap-1">
+    <form onSubmit={onSubmit} noValidate className="grid gap-3">
+      <div className="mb-2 grid gap-1">
         <h1 className="text-2xl font-semibold">{t("signUp.title")}</h1>
         <p className="text-sm text-muted-foreground">
           {t("signUp.description")}
         </p>
       </div>
-      <div className="grid gap-2">
+      <div className="grid gap-1.5">
         <Label htmlFor="email">{t("fields.email")}</Label>
         <Input
           id="email"
+          name="email"
+          spellCheck={false}
           type="email"
           autoComplete="email"
           value={values.email}

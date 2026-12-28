@@ -42,6 +42,7 @@
 
 /* Clean dark: primary fills use a deep orange, orange text a lighter amber. */
 .dark {
+  color-scheme: dark;
   --canvas: #0c0e13;
   --pane: #151820;
   --field: #1f232d;
@@ -107,6 +108,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: 0.625rem;
+  --radius-tile: 0.75rem;
+  --radius-pane: 1rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -114,6 +118,10 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  a,
+  button {
+    touch-action: manipulation;
   }
   body {
     @apply bg-background text-foreground;

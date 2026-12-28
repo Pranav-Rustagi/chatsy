@@ -11,7 +11,7 @@ export function PaneHeader({ children }: { children?: ReactNode }) {
       <Link
         href="/chats"
         aria-label={t("backToChats")}
-        className="inline-flex size-11 items-center justify-center rounded-xl outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-control outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring md:hidden"
       >
         <ArrowLeft className="size-5" />
       </Link>
