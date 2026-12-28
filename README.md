@@ -40,11 +40,22 @@ GitHub Actions runs lint, format check, tests and build on pull requests and pus
 
 ## Authentication
 
-Sign-up and email verification use Supabase Auth. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (validated in `apps/web/src/lib/env.ts`). The app builds and tests run without real keys; sign-up shows an error until they are set.
+Sign-up, sign-in, Google sign-in and password recovery use Supabase Auth. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (validated in `apps/web/src/lib/env.ts`). The app builds and tests run without real keys; the auth screens show an error until they are set.
 
-Sign-up expects a six-digit code by email, so configure the Supabase project first (Dashboard, Authentication):
+Sign-up and password recovery expect a six-digit code by email, so configure the Supabase project first (Dashboard, Authentication):
 
 1. Email verification must be required for sign-ups (the default on hosted projects; on the Auth Providers page, locally `auth.email.enable_confirmations`). Make sure the email one-time code is 6 digits (config key `auth.email.otp_length`, range 6 to 10, default 6) and review the **Email OTP expiration** setting.
-2. Emails, Templates, **Confirm sign up**: replace the default `{{ .ConfirmationURL }}` link with the code, for example `<p>Your verification code is {{ .Token }}</p>`. Resending a code uses this same template.
+2. Emails, Templates: put the code in the templates instead of the default `{{ .ConfirmationURL }}` link, for example `<p>Your code is {{ .Token }}</p>`:
+   - **Confirm sign up** (sign-up verification and its resend).
+   - **Reset password** (password recovery, requested from `/forgot-password`).
+   - **Magic link** (the "Magic link or OTP" template, used when a confirmed user requests a one-time code).
+3. URL Configuration: set **Site URL** to the app origin and add `<app origin>/auth/callback` (for local development `http://localhost:3000/auth/callback`) to **Redirect URLs**.
 
-Sign-up shows the same next step whether or not the email is already registered, so registered addresses are not revealed.
+Google sign-in:
+
+1. In Google Cloud Console (Google Auth Platform, Clients) create an OAuth client of type **Web application**. Add the app origin under **Authorized JavaScript origins** and the callback URL shown on the Supabase Google provider page under **Authorized redirect URIs**.
+2. In Supabase (Authentication, Sign In / Providers, Google) enable the provider and enter the **Client ID** and **Client Secret**. Never commit these.
+
+After signing in the app sends users to `/onboarding` unless their Supabase user metadata has `onboarded: true`, in which case it opens `/chats`.
+
+Sign-up and password recovery respond the same way whether or not the email is registered, and sign-in shows one error for every failed attempt, so registered addresses are not revealed.
