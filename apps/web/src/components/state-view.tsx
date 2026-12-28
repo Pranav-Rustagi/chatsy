@@ -124,10 +124,10 @@ export function ShellFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="flex h-dvh w-full bg-canvas md:gap-3 md:p-3 md:pl-0"
+      className="flex h-dvh w-full bg-canvas md:gap-3 md:p-3"
     >
       <span className="sr-only">{t("loading", { name: t("name") })}</span>
-      <div aria-hidden className="hidden w-20 shrink-0 md:block" />
+      <div aria-hidden className="hidden w-[68px] shrink-0 md:block" />
       <div
         aria-hidden
         className="flex min-w-0 flex-1 flex-col bg-card md:w-[320px] md:flex-none md:rounded-pane lg:w-[400px]"

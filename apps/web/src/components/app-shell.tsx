@@ -31,10 +31,10 @@ export function AppShell({
   const paneOpen = singlePane || segment !== null;
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-foreground md:flex-row md:gap-3 md:p-3 md:pl-0">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-foreground md:flex-row md:gap-3 md:p-3">
       <nav
         aria-label={t("primary")}
-        className="hidden w-20 shrink-0 flex-col items-center gap-4 overflow-y-auto pt-3 md:flex"
+        className="hidden w-[68px] shrink-0 flex-col items-center gap-8 overflow-y-auto pt-3 md:flex"
       >
         <BrandLogo />
         <div className="flex-1">{rail}</div>
