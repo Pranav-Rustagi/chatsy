@@ -6,12 +6,13 @@ import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { FieldError } from "@/components/auth/field-error";
 import { PasswordField } from "@/components/auth/password-field";
+import { useValidationMessage } from "@/components/auth/use-validation-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  PASSWORD_MAX,
   PASSWORD_MIN,
+  firstErrors,
   passwordStrength,
   signUpSchema,
 } from "@/lib/auth-schemas";
@@ -32,11 +33,7 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
   const [formError, setFormError] = useState<string>();
   const [pending, setPending] = useState(false);
 
-  const message = (key: string) =>
-    t(`validation.${key}` as "validation.emailInvalid", {
-      min: PASSWORD_MIN,
-      max: PASSWORD_MAX,
-    });
+  const message = useValidationMessage();
 
   const set = (field: Field) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setValues((v) => ({ ...v, [field]: e.target.value }));
@@ -46,12 +43,7 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
     setFormError(undefined);
     const parsed = signUpSchema.safeParse(values);
     if (!parsed.success) {
-      const next: Errors = {};
-      for (const issue of parsed.error.issues) {
-        const field = issue.path[0] as Field;
-        next[field] ??= message(issue.message);
-      }
-      setErrors(next);
+      setErrors(firstErrors<Field>(parsed.error, message));
       return;
     }
     setErrors({});
