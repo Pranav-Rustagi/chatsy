@@ -41,3 +41,10 @@ GitHub Actions runs lint, format check, tests and build on pull requests and pus
 ## Authentication
 
 Sign-up and email verification use Supabase Auth. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (validated in `apps/web/src/lib/env.ts`). The app builds and tests run without real keys; sign-up shows an error until they are set.
+
+Sign-up expects a six-digit code by email, so configure the Supabase project first (Dashboard, Authentication):
+
+1. Sign In / Providers, Email: turn on **Confirm email** and set **Email OTP Length** to 6.
+2. Emails, Templates, **Confirm signup**: replace the default `{{ .ConfirmationURL }}` link with the code, for example `<p>Your verification code is {{ .Token }}</p>`. Resending a code uses this same template.
+
+Sign-up shows the same next step whether or not the email is already registered, so registered addresses are not revealed.

@@ -48,11 +48,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
       });
       if (err) {
         setError(
-          err.code === "otp_expired"
-            ? t("errors.otpExpired")
-            : err.status === 429
-              ? t("errors.rateLimited")
-              : t("errors.otpWrong"),
+          err.status === 429 ? t("errors.rateLimited") : t("errors.otpInvalid"),
         );
       } else {
         router.push("/chats");

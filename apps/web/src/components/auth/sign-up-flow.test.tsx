@@ -72,19 +72,23 @@ describe("sign up", () => {
     );
   });
 
-  it("shows a server error for an existing account", async () => {
-    auth.signUp.mockResolvedValue({
-      data: { user: null },
-      error: { code: "user_already_exists" },
-    });
+  it.each([
+    [
+      "an obfuscated duplicate response",
+      { data: { user: { identities: [] } }, error: null },
+    ],
+    [
+      "a user_already_exists error",
+      { data: { user: null }, error: { code: "user_already_exists" } },
+    ],
+  ])("shows the same next step for %s", async (_, response) => {
+    auth.signUp.mockResolvedValue(response);
     renderWithIntl(<SignUpFlow />);
     type("Email", "a@b.co");
     type(/^Password$/, "abcdefg1");
     type("Confirm password", "abcdefg1");
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
-    expect(
-      await screen.findByText("An account with this email already exists."),
-    ).toBeVisible();
+    expect(await screen.findByLabelText("Verification code")).toBeVisible();
   });
 });
 
@@ -103,12 +107,18 @@ describe("otp verification", () => {
     expect(auth.verifyOtp).not.toHaveBeenCalled();
   });
 
-  it("shows an error for a wrong code", async () => {
+  it("shows a neutral error for an invalid or expired code", async () => {
     await reachOtp();
-    auth.verifyOtp.mockResolvedValue({ error: { code: "otp_expired_x" } });
+    auth.verifyOtp.mockResolvedValue({
+      error: { code: "otp_expired", status: 403 },
+    });
     type("Verification code", "123456");
     fireEvent.click(screen.getByRole("button", { name: "Verify" }));
-    expect(await screen.findByText("That code is not correct.")).toBeVisible();
+    expect(
+      await screen.findByText(
+        "That code is invalid or has expired. Request a new one if needed.",
+      ),
+    ).toBeVisible();
     expect(push).not.toHaveBeenCalled();
   });
 

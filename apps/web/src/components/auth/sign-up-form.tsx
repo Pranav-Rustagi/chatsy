@@ -57,20 +57,16 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
     setErrors({});
     setPending(true);
     try {
-      const { data, error } = await createClient().auth.signUp({
+      const { error } = await createClient().auth.signUp({
         email: parsed.data.email,
         password: parsed.data.password,
       });
-      if (error) {
+      if (error && error.code !== "user_already_exists") {
         setFormError(
-          error.code === "user_already_exists"
-            ? t("errors.emailTaken")
-            : error.code === "over_email_send_rate_limit"
-              ? t("errors.rateLimited")
-              : t("errors.generic"),
+          error.code === "over_email_send_rate_limit"
+            ? t("errors.rateLimited")
+            : t("errors.generic"),
         );
-      } else if (data.user?.identities?.length === 0) {
-        setFormError(t("errors.emailTaken"));
       } else {
         onSent(parsed.data.email);
       }

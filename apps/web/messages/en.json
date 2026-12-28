@@ -107,10 +107,8 @@
     },
     "errors": {
       "generic": "Something went wrong. Try again.",
-      "emailTaken": "An account with this email already exists.",
       "rateLimited": "Too many attempts. Wait a moment and try again.",
-      "otpWrong": "That code is not correct.",
-      "otpExpired": "That code has expired. Request a new one.",
+      "otpInvalid": "That code is invalid or has expired. Request a new one if needed.",
       "notConfigured": "Sign-up is not available right now."
     }
   }
