@@ -11,8 +11,9 @@ export default async function NotFound() {
   ]);
 
   return (
-    <main className="flex flex-1">
+    <main className="flex flex-1 p-3 md:p-4">
       <EmptyState
+        className="rounded-[28px] bg-card"
         icon={SearchX}
         title={t("title")}
         description={t("description")}

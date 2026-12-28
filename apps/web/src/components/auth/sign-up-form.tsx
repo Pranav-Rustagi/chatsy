@@ -117,7 +117,7 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
           className={cn(
             "-mt-2 text-xs",
             strength === 0 && "text-destructive",
-            strength === 2 && "text-primary",
+            strength === 2 && "text-link",
           )}
           aria-live="polite"
         >

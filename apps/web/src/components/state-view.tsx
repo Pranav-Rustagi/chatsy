@@ -28,7 +28,11 @@ export function EmptyState({
         className,
       )}
     >
-      {Icon && <Icon className="size-10 text-muted-foreground" aria-hidden />}
+      {Icon && (
+        <span className="mb-2 flex size-[72px] items-center justify-center rounded-3xl bg-muted text-muted-foreground">
+          <Icon className="size-8" strokeWidth={1.75} aria-hidden />
+        </span>
+      )}
       <h2 className="text-base font-semibold">{title}</h2>
       {description && (
         <p className="max-w-xs text-sm text-muted-foreground">{description}</p>
@@ -100,7 +104,7 @@ export function PaneSkeleton({ label }: { label?: string }) {
       <span className="sr-only">{label ?? t("loading")}</span>
       <div
         aria-hidden
-        className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4"
+        className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-5"
       >
         <Skeleton className="size-9 rounded-full" />
         <Skeleton className="h-4 w-32" />
@@ -120,25 +124,25 @@ export function ShellFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="flex h-dvh w-full bg-background"
+      className="flex h-dvh w-full bg-canvas md:gap-3 md:p-3 md:pl-0"
     >
       <span className="sr-only">{t("loading", { name: t("name") })}</span>
+      <div aria-hidden className="hidden w-20 shrink-0 md:block" />
       <div
         aria-hidden
-        className="hidden w-16 shrink-0 border-r border-border bg-card md:block"
-      />
-      <div
-        aria-hidden
-        className="flex min-w-0 flex-1 flex-col bg-card md:w-[400px] md:flex-none"
+        className="flex min-w-0 flex-1 flex-col bg-card md:w-[360px] md:flex-none md:rounded-[28px] lg:w-[400px]"
       >
-        <div className="flex h-14 items-center border-b border-border px-4">
+        <div className="flex h-16 items-center border-b border-border px-5">
           <Skeleton className="h-5 w-24" />
         </div>
         <div className="flex flex-col gap-1 p-2">
           <SkeletonRows />
         </div>
       </div>
-      <div aria-hidden className="hidden flex-1 md:block" />
+      <div
+        aria-hidden
+        className="hidden flex-1 rounded-[28px] bg-card md:block"
+      />
     </div>
   );
 }

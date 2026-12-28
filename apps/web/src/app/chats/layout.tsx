@@ -16,8 +16,8 @@ async function ChatsShell({ children }: { children: ReactNode }) {
       paneLabel={t("paneLabel")}
       sidebar={
         <>
-          <header className="flex h-14 shrink-0 items-center border-b border-border px-4">
-            <h1 className="text-lg font-semibold">{t("title")}</h1>
+          <header className="flex h-16 shrink-0 items-center border-b border-border px-5">
+            <h1 className="text-xl font-semibold">{t("title")}</h1>
           </header>
           <EmptyState
             icon={MessageCircle}
