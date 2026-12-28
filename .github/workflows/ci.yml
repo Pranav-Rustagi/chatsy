@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     paths:
       - "apps/**"
       - "packages/**"
@@ -34,6 +35,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.event.action != 'edited' || github.event.changes.base != null
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
