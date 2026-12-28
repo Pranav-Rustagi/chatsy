@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
 import { NavItems } from "@/components/nav-items";
+import { ShellFallback } from "@/components/state-view";
 
 export default function SettingsLayout({ children }: LayoutProps<"/settings">) {
   return (
-    <Suspense>
+    <Suspense fallback={<ShellFallback />}>
       <AppShell
         rail={<NavItems />}
         mobileNav={<NavItems bottom />}

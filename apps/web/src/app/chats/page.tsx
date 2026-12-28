@@ -1,7 +1,12 @@
+import { MessageCircle } from "lucide-react";
+import { EmptyState } from "@/components/state-view";
+
 export default function ChatsPage() {
   return (
-    <div className="flex flex-1 items-center justify-center text-muted-foreground">
-      Select a chat
-    </div>
+    <EmptyState
+      icon={MessageCircle}
+      title="Select a chat"
+      description="Choose a conversation to start messaging."
+    />
   );
 }
