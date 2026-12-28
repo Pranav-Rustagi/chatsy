@@ -88,7 +88,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-3">
+    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-3">
       <div className="mb-2 grid gap-1">
         <h1 className="text-2xl font-semibold">{t("otp.title")}</h1>
         <p className="text-sm text-muted-foreground">
