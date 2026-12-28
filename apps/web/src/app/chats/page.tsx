@@ -1,12 +1,15 @@
 import { MessageCircle } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/state-view";
 
-export default function ChatsPage() {
+export default async function ChatsPage() {
+  const t = await getTranslations("chats");
+
   return (
     <EmptyState
       icon={MessageCircle}
-      title="Select a chat"
-      description="Choose a conversation to start messaging."
+      title={t("selectTitle")}
+      description={t("selectDescription")}
     />
   );
 }

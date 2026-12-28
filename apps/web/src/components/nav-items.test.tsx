@@ -1,13 +1,14 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { NavItems } from "@/components/nav-items";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { renderWithIntl } from "@/test/intl";
 
 const pathname = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ usePathname: pathname }));
 
 function renderNav(bottom = false) {
-  render(
+  renderWithIntl(
     <TooltipProvider>
       <NavItems bottom={bottom} />
     </TooltipProvider>,

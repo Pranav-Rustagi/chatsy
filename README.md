@@ -24,6 +24,16 @@ pnpm format
 pnpm format:check
 ```
 
+## Localisation
+
+All user-visible text lives in `apps/web/messages/<locale>.json` (English is `en.json`) and is read with `next-intl` (`useTranslations` in components, `getTranslations` on the server). Message keys are typed from `en.json`.
+
+The locale is resolved without changing URLs: the user setting first, then the `NEXT_LOCALE` cookie, then the browser `Accept-Language`, then English (`apps/web/src/i18n/resolve-locale.ts`).
+
+To add a language, add its code to `locales` in `apps/web/src/i18n/config.ts` and create `messages/<code>.json` with the same keys. No component changes are needed.
+
+`pnpm lint` fails on hardcoded text in JSX (`i18next/no-literal-string`, scoped to `apps/web/src`, excluding tests and `components/ui`).
+
 ## CI
 
 GitHub Actions runs lint, format check, tests and build on pull requests and pushes to main. It runs only when source, package or config files change, so documentation-only changes do not trigger it.

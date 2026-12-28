@@ -1,14 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { AppShell } from "@/components/app-shell";
 import { PaneHeader } from "@/components/pane-header";
 import { PaneSkeleton } from "@/components/state-view";
+import { renderWithIntl } from "@/test/intl";
 
 const segment = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useSelectedLayoutSegment: segment }));
 
 function renderShell() {
-  render(
+  renderWithIntl(
     <AppShell
       rail={<span>rail</span>}
       sidebar={<span>sidebar</span>}
@@ -37,7 +38,7 @@ it("renders rail, sidebar and pane slots", () => {
 
 it("leaves the pane unnamed when no pane label is given", () => {
   segment.mockReturnValue(null);
-  render(
+  renderWithIntl(
     <AppShell
       rail={<span>rail</span>}
       sidebar={<span>sidebar</span>}
@@ -70,7 +71,7 @@ it("shows the pane on mobile when a chat is selected", () => {
 });
 
 it("links the mobile back control to the chat list", () => {
-  render(<PaneHeader />);
+  renderWithIntl(<PaneHeader />);
   expect(screen.getByRole("link", { name: "Back to chats" })).toHaveAttribute(
     "href",
     "/chats",
@@ -79,7 +80,7 @@ it("links the mobile back control to the chat list", () => {
 
 it("keeps loading and error panes visible on mobile index routes", () => {
   segment.mockReturnValue(null);
-  render(
+  renderWithIntl(
     <AppShell
       rail={<span>rail</span>}
       sidebar={<span>sidebar</span>}

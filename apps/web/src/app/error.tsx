@@ -3,5 +3,5 @@
 import { ErrorState } from "@/components/state-view";
 
 export default function Error({ reset }: { error: Error; reset: () => void }) {
-  return <ErrorState title="Something went wrong" onRetry={reset} />;
+  return <ErrorState onRetry={reset} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -23,13 +24,14 @@ export function AppShell({
   singlePane,
   children,
 }: AppShellProps) {
+  const t = useTranslations("nav");
   const segment = useSelectedLayoutSegment();
   const paneOpen = singlePane || segment !== null;
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground md:flex-row">
       <nav
-        aria-label="Primary"
+        aria-label={t("primary")}
         className="hidden w-16 shrink-0 flex-col overflow-y-auto border-r border-border bg-card md:flex"
       >
         {rail}
@@ -56,7 +58,7 @@ export function AppShell({
       </main>
       {mobileNav && segment === null && (
         <nav
-          aria-label="Primary"
+          aria-label={t("primary")}
           className="shrink-0 border-t border-border bg-card md:hidden"
         >
           {mobileNav}

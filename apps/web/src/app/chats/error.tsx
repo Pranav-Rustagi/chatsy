@@ -1,7 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ErrorState } from "@/components/state-view";
 
 export default function Error({ reset }: { error: Error; reset: () => void }) {
-  return <ErrorState title="Could not load chats" onRetry={reset} />;
+  const t = useTranslations("errors");
+  return <ErrorState title={t("chats")} onRetry={reset} />;
 }
