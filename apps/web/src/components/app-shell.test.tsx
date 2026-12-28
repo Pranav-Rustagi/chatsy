@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { AppShell } from "@/components/app-shell";
 import { PaneHeader } from "@/components/pane-header";
+import { PaneSkeleton } from "@/components/state-view";
 
 const segment = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useSelectedLayoutSegment: segment }));
@@ -74,4 +75,25 @@ it("links the mobile back control to the chat list", () => {
     "href",
     "/chats",
   );
+});
+
+it("keeps loading and error panes visible on mobile index routes", () => {
+  segment.mockReturnValue(null);
+  render(
+    <AppShell
+      rail={<span>rail</span>}
+      sidebar={<span>sidebar</span>}
+      sidebarLabel="Conversations"
+      paneLabel="Chat"
+    >
+      <PaneSkeleton label="Loading chat" />
+    </AppShell>,
+  );
+  expect(screen.getByRole("region", { name: "Chat" })).toHaveClass(
+    "has-[[data-pane-state]]:flex",
+  );
+  expect(screen.getByRole("region", { name: "Conversations" })).toHaveClass(
+    "group-has-[[data-pane-state]]/shell:max-md:hidden",
+  );
+  expect(screen.getByRole("status")).toHaveAttribute("data-pane-state");
 });

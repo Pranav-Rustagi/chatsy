@@ -49,7 +49,7 @@ export function ErrorState({
   className?: string;
 }) {
   return (
-    <div role="alert" className="flex flex-1 flex-col">
+    <div role="alert" data-pane-state className="flex flex-1 flex-col">
       <EmptyState
         icon={AlertTriangle}
         title={title}
@@ -87,7 +87,12 @@ export function ListSkeleton({ label = "Loading" }: { label?: string }) {
 
 export function PaneSkeleton({ label = "Loading" }: { label?: string }) {
   return (
-    <div role="status" aria-live="polite" className="flex flex-1 flex-col">
+    <div
+      role="status"
+      aria-live="polite"
+      data-pane-state
+      className="flex flex-1 flex-col"
+    >
       <span className="sr-only">{label}</span>
       <div
         aria-hidden
