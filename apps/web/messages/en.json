@@ -58,5 +58,60 @@
     "loading": "Loading settings",
     "emptyTitle": "Nothing to configure yet",
     "emptyDescription": "Settings will appear here soon."
+  },
+  "auth": {
+    "signUp": {
+      "title": "Create your account",
+      "description": "Sign up with your email and a password.",
+      "submit": "Create account",
+      "submitting": "Creating account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "passwordHint": "At least {min} characters with a letter and a number.",
+    "strength": {
+      "label": "Password strength",
+      "weak": "Weak",
+      "fair": "Fair",
+      "strong": "Strong"
+    },
+    "otp": {
+      "title": "Check your email",
+      "description": "Enter the 6-digit code we sent to {email}.",
+      "label": "Verification code",
+      "submit": "Verify",
+      "submitting": "Verifying",
+      "resend": "Resend code",
+      "resendIn": "Resend code in {seconds}s",
+      "resent": "A new code was sent.",
+      "changeEmail": "Use a different email"
+    },
+    "validation": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter a password.",
+      "passwordTooShort": "Use at least {min} characters.",
+      "passwordTooLong": "Use at most {max} characters.",
+      "passwordNeedsLetter": "Include at least one letter.",
+      "passwordNeedsNumber": "Include at least one number.",
+      "confirmRequired": "Confirm your password.",
+      "confirmMismatch": "Passwords do not match.",
+      "otpInvalid": "Enter the 6-digit code."
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "emailTaken": "An account with this email already exists.",
+      "rateLimited": "Too many attempts. Wait a moment and try again.",
+      "otpWrong": "That code is not correct.",
+      "otpExpired": "That code has expired. Request a new one.",
+      "notConfigured": "Sign-up is not available right now."
+    }
   }
 }

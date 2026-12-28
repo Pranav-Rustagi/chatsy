@@ -37,3 +37,7 @@ To add a language, add its code to `locales` in `apps/web/src/i18n/config.ts` an
 ## CI
 
 GitHub Actions runs lint, format check, tests and build on pull requests and pushes to main. It runs only when source, package or config files change, so documentation-only changes do not trigger it.
+
+## Authentication
+
+Sign-up and email verification use Supabase Auth. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (validated in `apps/web/src/lib/env.ts`). The app builds and tests run without real keys; sign-up shows an error until they are set.
