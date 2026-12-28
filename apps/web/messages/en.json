@@ -55,6 +55,8 @@
   },
   "settings": {
     "title": "Settings",
-    "loading": "Loading settings"
+    "loading": "Loading settings",
+    "emptyTitle": "Nothing to configure yet",
+    "emptyDescription": "Settings will appear here soon."
   }
 }
