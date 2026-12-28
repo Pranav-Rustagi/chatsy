@@ -1,10 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { createTranslator } from "next-intl";
+import messages from "../../messages/en.json";
 import manifest from "./manifest";
 
+vi.mock("next-intl/server", () => ({
+  getTranslations: async (namespace: "app") =>
+    createTranslator({ locale: "en", messages, namespace }),
+}));
+
 describe("web app manifest", () => {
-  const m = manifest();
+  let m: Awaited<ReturnType<typeof manifest>>;
+  beforeAll(async () => {
+    m = await manifest();
+  });
 
   it("has the fields required for install", () => {
     expect(m.name).toBe("Chatsy");

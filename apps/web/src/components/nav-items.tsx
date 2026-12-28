@@ -3,6 +3,7 @@
 import { MessageCircle, Settings, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   Tooltip,
   TooltipContent,
@@ -11,13 +12,14 @@ import {
 import { cn } from "@/lib/utils";
 
 const items = [
-  { label: "Chats", href: "/chats", icon: MessageCircle },
-  { label: "Viora", icon: Sparkles },
-  { label: "Settings", href: "/settings", icon: Settings },
-];
+  { key: "chats", href: "/chats", icon: MessageCircle },
+  { key: "viora", icon: Sparkles },
+  { key: "settings", href: "/settings", icon: Settings },
+] as const;
 
 export function NavItems({ bottom = false }: { bottom?: boolean }) {
   const pathname = usePathname();
+  const t = useTranslations("nav");
 
   return (
     <ul
@@ -26,7 +28,9 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
         bottom ? "flex-row" : "flex-col items-center",
       )}
     >
-      {items.map(({ label, href, icon: Icon }) => {
+      {items.map(({ key, icon: Icon, ...rest }) => {
+        const href = "href" in rest ? rest.href : undefined;
+        const label = t(key);
         const active =
           href !== undefined &&
           (pathname === href || pathname.startsWith(`${href}/`));
@@ -48,7 +52,7 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
           );
 
         return (
-          <li key={label} className={cn(bottom && "min-w-0 flex-1")}>
+          <li key={key} className={cn(bottom && "min-w-0 flex-1")}>
             <Tooltip>
               {href ? (
                 <TooltipTrigger asChild>
@@ -72,16 +76,16 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
                   <span
                     role="link"
                     aria-disabled="true"
-                    aria-label={`${label}, coming soon`}
+                    aria-label={t("comingSoonLabel", { name: label })}
                     className={cn(base, "cursor-not-allowed opacity-50")}
                   >
                     {icon}
-                    {caption(`${label} · Soon`)}
+                    {caption(t("comingSoonCaption", { name: label }))}
                   </span>
                 </TooltipTrigger>
               )}
               <TooltipContent side={bottom ? "top" : "right"}>
-                {href ? label : `${label} (Coming soon)`}
+                {href ? label : t("comingSoonTooltip", { name: label })}
               </TooltipContent>
             </Tooltip>
           </li>

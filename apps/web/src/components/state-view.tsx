@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { AlertTriangle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -38,8 +39,8 @@ export function EmptyState({
 }
 
 export function ErrorState({
-  title = "Something went wrong",
-  description = "Try again, or come back in a moment.",
+  title,
+  description,
   onRetry,
   className,
 }: {
@@ -48,16 +49,17 @@ export function ErrorState({
   onRetry: () => void;
   className?: string;
 }) {
+  const t = useTranslations();
   return (
     <div role="alert" data-pane-state className="flex flex-1 flex-col">
       <EmptyState
         icon={AlertTriangle}
-        title={title}
-        description={description}
+        title={title ?? t("errors.generic")}
+        description={description ?? t("errors.genericDescription")}
         className={className}
       >
         <Button variant="outline" onClick={onRetry}>
-          Try again
+          {t("common.tryAgain")}
         </Button>
       </EmptyState>
     </div>
@@ -76,16 +78,18 @@ function SkeletonRows({ rows = 6 }: { rows?: number }) {
   ));
 }
 
-export function ListSkeleton({ label = "Loading" }: { label?: string }) {
+export function ListSkeleton({ label }: { label?: string }) {
+  const t = useTranslations("common");
   return (
     <div role="status" aria-live="polite" className="flex flex-col gap-1 p-2">
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{label ?? t("loading")}</span>
       <SkeletonRows />
     </div>
   );
 }
 
-export function PaneSkeleton({ label = "Loading" }: { label?: string }) {
+export function PaneSkeleton({ label }: { label?: string }) {
+  const t = useTranslations("common");
   return (
     <div
       role="status"
@@ -93,7 +97,7 @@ export function PaneSkeleton({ label = "Loading" }: { label?: string }) {
       data-pane-state
       className="flex flex-1 flex-col"
     >
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{label ?? t("loading")}</span>
       <div
         aria-hidden
         className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4"
@@ -111,13 +115,14 @@ export function PaneSkeleton({ label = "Loading" }: { label?: string }) {
 }
 
 export function ShellFallback() {
+  const t = useTranslations("app");
   return (
     <div
       role="status"
       aria-live="polite"
       className="flex h-dvh w-full bg-background"
     >
-      <span className="sr-only">Loading Chatsy</span>
+      <span className="sr-only">{t("loading", { name: t("name") })}</span>
       <div
         aria-hidden
         className="hidden w-16 shrink-0 border-r border-border bg-card md:block"

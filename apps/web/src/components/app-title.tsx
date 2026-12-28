@@ -1,3 +1,6 @@
+import { useTranslations } from "next-intl";
+
 export function AppTitle() {
-  return <h1 className="text-4xl font-semibold">Chatsy</h1>;
+  const t = useTranslations("app");
+  return <h1 className="text-4xl font-semibold">{t("name")}</h1>;
 }

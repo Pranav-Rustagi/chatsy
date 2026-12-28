@@ -1,5 +1,7 @@
+import { useTranslations } from "next-intl";
 import { PaneSkeleton } from "@/components/state-view";
 
 export default function Loading() {
-  return <PaneSkeleton label="Loading request" />;
+  const t = useTranslations("requests");
+  return <PaneSkeleton label={t("loading")} />;
 }
