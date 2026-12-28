@@ -10,6 +10,7 @@ type AppShellProps = {
   sidebar: ReactNode;
   sidebarLabel: string;
   paneLabel?: string;
+  singlePane?: boolean;
   children: ReactNode;
 };
 
@@ -19,9 +20,11 @@ export function AppShell({
   sidebar,
   sidebarLabel,
   paneLabel,
+  singlePane,
   children,
 }: AppShellProps) {
-  const paneOpen = useSelectedLayoutSegment() !== null;
+  const segment = useSelectedLayoutSegment();
+  const paneOpen = singlePane || segment !== null;
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground md:flex-row">
