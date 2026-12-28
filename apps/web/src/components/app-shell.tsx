@@ -1,0 +1,46 @@
+"use client";
+
+import { useSelectedLayoutSegment } from "next/navigation";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+type AppShellProps = {
+  rail: ReactNode;
+  sidebar: ReactNode;
+  children: ReactNode;
+};
+
+export function AppShell({ rail, sidebar, children }: AppShellProps) {
+  const paneOpen = useSelectedLayoutSegment() !== null;
+
+  return (
+    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      <nav
+        aria-label="Primary"
+        className="hidden w-16 shrink-0 flex-col overflow-y-auto border-r border-border bg-card md:flex"
+      >
+        {rail}
+      </nav>
+      <main className="flex min-w-0 flex-1">
+        <section
+          aria-label="Conversations"
+          className={cn(
+            "min-w-0 flex-1 flex-col overflow-y-auto border-r border-border bg-card md:flex md:w-[400px] md:flex-none",
+            paneOpen ? "hidden" : "flex",
+          )}
+        >
+          {sidebar}
+        </section>
+        <section
+          aria-label="Chat"
+          className={cn(
+            "min-w-0 flex-1 flex-col overflow-y-auto bg-background md:flex",
+            paneOpen ? "flex" : "hidden",
+          )}
+        >
+          {children}
+        </section>
+      </main>
+    </div>
+  );
+}

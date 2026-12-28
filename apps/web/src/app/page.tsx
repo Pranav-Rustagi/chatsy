@@ -1,9 +1,5 @@
-import { AppTitle } from "@/components/app-title";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <main className="flex flex-1 items-center justify-center">
-      <AppTitle />
-    </main>
-  );
+  redirect("/chats");
 }
