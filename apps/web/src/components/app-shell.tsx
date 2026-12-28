@@ -54,7 +54,7 @@ export function AppShell({
           {children}
         </section>
       </main>
-      {mobileNav && !paneOpen && (
+      {mobileNav && segment === null && (
         <nav
           aria-label="Primary"
           className="shrink-0 border-t border-border bg-card md:hidden"
