@@ -23,7 +23,7 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
     <ul
       className={cn(
         "flex gap-1 p-2",
-        bottom ? "flex-row justify-around" : "flex-col items-center",
+        bottom ? "flex-row" : "flex-col items-center",
       )}
     >
       {items.map(({ label, href, icon: Icon }) => {
@@ -32,18 +32,23 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
           (pathname === href || pathname.startsWith(`${href}/`));
         const base = cn(
           "inline-flex items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          bottom ? "min-h-14 min-w-20 flex-col gap-0.5 px-2 py-1" : "size-12",
+          bottom
+            ? "min-h-14 w-full min-w-0 flex-col gap-0.5 px-1 py-1"
+            : "size-12",
         );
         const icon = <Icon className="size-6" aria-hidden />;
         const caption = (text: string) =>
           bottom && (
-            <span className="text-[11px] leading-none" aria-hidden>
+            <span
+              className="max-w-full truncate text-[11px] leading-none"
+              aria-hidden
+            >
               {text}
             </span>
           );
 
         return (
-          <li key={label}>
+          <li key={label} className={cn(bottom && "min-w-0 flex-1")}>
             <Tooltip>
               {href ? (
                 <TooltipTrigger asChild>
