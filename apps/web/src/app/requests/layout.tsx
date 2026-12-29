@@ -2,7 +2,6 @@ import { Suspense, type ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import { NavItems } from "@/components/nav-items";
 import { EmptyState, ShellFallback } from "@/components/state-view";
-import { Inbox } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 async function RequestsShell({ children }: { children: ReactNode }) {
@@ -19,7 +18,7 @@ async function RequestsShell({ children }: { children: ReactNode }) {
             <h1 className="text-xl font-semibold">{t("title")}</h1>
           </header>
           <EmptyState
-            icon={Inbox}
+            illustration="wave"
             title={t("emptyTitle")}
             description={t("emptyDescription")}
           />
