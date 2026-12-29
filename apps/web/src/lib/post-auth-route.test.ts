@@ -19,3 +19,15 @@ describe("postAuthRoute", () => {
     expect(postAuthRoute(u)).toBe("/onboarding");
   });
 });
+
+describe("postAuthRoute with a return target", () => {
+  it("returns onboarded users to the requested page", () => {
+    expect(postAuthRoute(user({ onboarded: true }), "/settings")).toBe(
+      "/settings",
+    );
+  });
+
+  it("still sends users who have not onboarded to onboarding", () => {
+    expect(postAuthRoute(user({}), "/settings")).toBe("/onboarding");
+  });
+});
