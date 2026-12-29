@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import { FieldError } from "@/components/auth/field-error";
 import { useValidationMessage } from "@/components/auth/use-validation-message";
 import { Button } from "@/components/ui/button";
@@ -44,15 +45,20 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-3">
-      <div className="mb-2 grid gap-1">
-        <h1 className="text-2xl font-semibold">{t("forgot.title")}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t("forgot.description")}
-        </p>
-      </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor="email">{t("fields.email")}</Label>
+    <form
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+      className="stagger grid gap-5"
+    >
+      <AuthHeading
+        title={t("forgot.title")}
+        description={t("forgot.description")}
+      />
+      <div>
+        <Label htmlFor="email" className="mb-2">
+          {t("fields.email")}
+        </Label>
         <Input
           id="email"
           name="email"
@@ -67,13 +73,17 @@ export function ForgotPasswordForm() {
         />
         <FieldError id="email-error" message={error} />
       </div>
-      <FieldError id="form-error" message={formError} />
-      <Button type="submit" disabled={pending}>
+      <FieldError
+        id="form-error"
+        message={formError}
+        className="not-empty:mt-0 empty:absolute"
+      />
+      <Button type="submit" size="lg" className="mt-1" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {pending ? t("forgot.submitting") : t("forgot.submit")}
       </Button>
-      <p className="text-center text-sm">
-        <Link href="/login" className="font-medium text-foreground underline">
+      <p className="flex justify-center text-sm">
+        <Link href="/login" className="link inline-flex min-h-11 items-center">
           {t("forgot.back")}
         </Link>
       </p>

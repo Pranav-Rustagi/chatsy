@@ -23,7 +23,7 @@ describe("forgot password", () => {
     renderWithIntl(<ForgotPasswordForm />);
     submit("nope");
     expect(
-      await screen.findByText("Enter a valid email address."),
+      await screen.findByText("Enter a valid email address"),
     ).toBeVisible();
     expect(auth.resetPasswordForEmail).not.toHaveBeenCalled();
   });
