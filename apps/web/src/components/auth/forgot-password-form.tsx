@@ -33,14 +33,7 @@ export function ForgotPasswordForm() {
     setError(undefined);
     setPending(true);
     try {
-      const { error: err } = await createClient().auth.resetPasswordForEmail(
-        parsed.data.email,
-      );
-      if (err && (err.status === 429 || err.code?.includes("rate_limit"))) {
-        setFormError(t("errors.rateLimited"));
-        setPending(false);
-        return;
-      }
+      await createClient().auth.resetPasswordForEmail(parsed.data.email);
       router.push(
         `/reset-password?email=${encodeURIComponent(parsed.data.email)}`,
       );

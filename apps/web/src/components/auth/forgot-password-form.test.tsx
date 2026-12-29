@@ -35,6 +35,10 @@ describe("forgot password", () => {
 
   it.each([
     ["an existing account", { error: null }],
+    [
+      "a rate-limited account",
+      { error: { code: "over_email_send_rate_limit", status: 429 } },
+    ],
     ["an unknown account", { error: { code: "user_not_found", status: 400 } }],
     [
       "any other failure",
@@ -47,19 +51,5 @@ describe("forgot password", () => {
     await waitFor(() =>
       expect(push).toHaveBeenCalledWith("/reset-password?email=a%40b.co"),
     );
-  });
-
-  it("shows a rate-limit message", async () => {
-    auth.resetPasswordForEmail.mockResolvedValue({
-      error: { code: "over_email_send_rate_limit", status: 429 },
-    });
-    renderWithIntl(<ForgotPasswordForm />);
-    submit("a@b.co");
-    expect(
-      await screen.findByText(
-        "Too many attempts. Wait a moment and try again.",
-      ),
-    ).toBeVisible();
-    expect(push).not.toHaveBeenCalled();
   });
 });

@@ -3,7 +3,7 @@
 import { CircleCheck, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { FieldError } from "@/components/auth/field-error";
 import { PasswordField } from "@/components/auth/password-field";
 import { useCooldown } from "@/components/auth/use-cooldown";
@@ -37,6 +37,7 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
   const [resending, setResending] = useState(false);
   const [done, setDone] = useState(false);
   const [cooldown, restartCooldown] = useCooldown();
+  const verified = useRef(false);
 
   const set = (field: Field) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setValues((v) => ({ ...v, [field]: e.target.value }));
@@ -54,18 +55,21 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
     setPending(true);
     try {
       const auth = createClient().auth;
-      const { error: verifyError } = await auth.verifyOtp({
-        email: parsed.data.email,
-        token: parsed.data.code,
-        type: "recovery",
-      });
-      if (verifyError) {
-        setFormError(
-          verifyError.status === 429
-            ? t("errors.rateLimited")
-            : t("errors.resetFailed"),
-        );
-        return;
+      if (!verified.current) {
+        const { error: verifyError } = await auth.verifyOtp({
+          email: parsed.data.email,
+          token: parsed.data.code,
+          type: "recovery",
+        });
+        if (verifyError) {
+          setFormError(
+            verifyError.status === 429
+              ? t("errors.rateLimited")
+              : t("errors.resetFailed"),
+          );
+          return;
+        }
+        verified.current = true;
       }
       const { error: updateError } = await auth.updateUser({
         password: parsed.data.password,
@@ -94,18 +98,9 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
     setErrors({});
     setResending(true);
     try {
-      const { error } = await createClient().auth.resetPasswordForEmail(
-        parsed.data,
-      );
-      if (
-        error &&
-        (error.status === 429 || error.code?.includes("rate_limit"))
-      ) {
-        setFormError(t("errors.rateLimited"));
-      } else {
-        setInfo(t("reset.resent"));
-        restartCooldown();
-      }
+      await createClient().auth.resetPasswordForEmail(parsed.data);
+      setInfo(t("reset.resent"));
+      restartCooldown();
     } catch {
       setFormError(t("errors.notConfigured"));
     } finally {

@@ -95,6 +95,26 @@ describe("reset password", () => {
     );
   });
 
+  it("does not verify the used code again when the update is retried", async () => {
+    auth.verifyOtp.mockResolvedValue({ error: null });
+    auth.updateUser
+      .mockResolvedValueOnce({ error: { message: "weak" } })
+      .mockResolvedValueOnce({ error: null });
+    auth.signOut.mockResolvedValue({ error: null });
+    renderWithIntl(<ResetPasswordForm email="a@b.co" />);
+    fill();
+    await waitFor(() => expect(auth.updateUser).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Reset password" }),
+      ).toBeEnabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Reset password" }));
+    expect(await screen.findByText("Password updated")).toBeVisible();
+    expect(auth.verifyOtp).toHaveBeenCalledTimes(1);
+    expect(auth.updateUser).toHaveBeenCalledTimes(2);
+  });
+
   it("enables resend only after the cooldown and restarts it", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderWithIntl(<ResetPasswordForm email="a@b.co" />);
