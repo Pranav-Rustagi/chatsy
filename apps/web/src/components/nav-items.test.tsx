@@ -67,7 +67,7 @@ it("keeps Chats active inside a conversation", () => {
   );
 });
 
-it("shows captions in the mobile bottom bar only", () => {
+it("shows the soon caption in the mobile bottom bar", () => {
   renderNav(true);
   expect(screen.getByRole("link", { name: "Chats" })).toHaveTextContent(
     "Chats",
@@ -80,8 +80,12 @@ it("shows captions in the mobile bottom bar only", () => {
   expect(viora).toHaveAttribute("aria-disabled", "true");
 });
 
-it("keeps the desktop rail icon-only", () => {
+it("shows plain captions in the desktop rail", () => {
   renderNav();
-  expect(screen.getByRole("link", { name: "Chats" })).toHaveTextContent("");
-  expect(screen.getByLabelText("Viora, coming soon")).toHaveTextContent("");
+  expect(screen.getByRole("link", { name: "Chats" })).toHaveTextContent(
+    "Chats",
+  );
+  expect(screen.getByLabelText("Viora, coming soon")).toHaveTextContent(
+    /^Viora$/,
+  );
 });

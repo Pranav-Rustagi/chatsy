@@ -11,8 +11,9 @@ export default async function NotFound() {
   ]);
 
   return (
-    <main className="flex flex-1">
+    <main className="flex flex-1 items-center justify-center p-4">
       <EmptyState
+        className="w-full max-w-md flex-none rounded-pane bg-card py-12"
         icon={SearchX}
         title={t("title")}
         description={t("description")}

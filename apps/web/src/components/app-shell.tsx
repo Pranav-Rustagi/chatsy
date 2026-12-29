@@ -3,6 +3,8 @@
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 type AppShellProps = {
@@ -29,18 +31,20 @@ export function AppShell({
   const paneOpen = singlePane || segment !== null;
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground md:flex-row">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-foreground md:flex-row md:gap-3 md:p-3">
       <nav
         aria-label={t("primary")}
-        className="hidden w-16 shrink-0 flex-col overflow-y-auto border-r border-border bg-card md:flex"
+        className="hidden w-[68px] shrink-0 flex-col items-center gap-8 overflow-y-auto pt-3 md:flex"
       >
-        {rail}
+        <BrandLogo />
+        <div className="flex-1">{rail}</div>
+        <ThemeToggle className="size-11 rounded-control text-muted-foreground hover:bg-hover" />
       </nav>
-      <main className="group/shell flex min-h-0 min-w-0 flex-1">
+      <main className="group/shell flex min-h-0 min-w-0 flex-1 md:gap-3">
         <section
           aria-label={sidebarLabel}
           className={cn(
-            "min-w-0 flex-1 flex-col overflow-y-auto border-r border-border bg-card group-has-[[data-pane-state]]/shell:max-md:hidden md:flex md:w-[400px] md:flex-none",
+            "min-w-0 flex-1 flex-col overflow-y-auto bg-card group-has-[[data-pane-state]]/shell:max-md:hidden md:flex md:w-[320px] md:flex-none md:rounded-pane lg:w-[400px]",
             paneOpen ? "hidden" : "flex",
           )}
         >
@@ -49,7 +53,7 @@ export function AppShell({
         <section
           aria-label={paneLabel}
           className={cn(
-            "min-w-0 flex-1 flex-col overflow-y-auto bg-background md:flex",
+            "min-w-0 flex-1 flex-col overflow-y-auto bg-card md:flex md:rounded-pane",
             paneOpen ? "flex" : "hidden has-[[data-pane-state]]:flex",
           )}
         >
@@ -59,7 +63,7 @@ export function AppShell({
       {mobileNav && segment === null && (
         <nav
           aria-label={t("primary")}
-          className="shrink-0 border-t border-border bg-card md:hidden"
+          className="shrink-0 border-t border-border bg-card px-2 pb-[env(safe-area-inset-bottom)] md:hidden"
         >
           {mobileNav}
         </nav>

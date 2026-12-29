@@ -21,22 +21,23 @@ export function PasswordField({ label, error, hint, id, ...props }: Props) {
   const hintId = `${id}-hint`;
 
   return (
-    <div className="grid gap-2">
+    <div className="grid gap-1.5">
       <Label htmlFor={id}>{label}</Label>
       <div className="relative">
         <Input
           {...props}
           id={id}
+          name={id}
           type={visible ? "text" : "password"}
           aria-invalid={error ? true : undefined}
           aria-describedby={[hint && hintId, errorId].filter(Boolean).join(" ")}
-          className="pr-10"
+          className="pr-12"
         />
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="absolute top-0 right-0 size-9"
+          className="absolute top-1 right-1 size-9"
           aria-label={visible ? t("hidePassword") : t("showPassword")}
           aria-pressed={visible}
           onClick={() => setVisible((v) => !v)}

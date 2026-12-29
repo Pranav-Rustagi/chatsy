@@ -3,51 +3,72 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Clean palette: tinted canvas, white panes. Primary is the bright brand orange. */
 :root {
   --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #171717;
-  --card: #ffffff;
-  --card-foreground: #171717;
-  --popover: #ffffff;
-  --popover-foreground: #171717;
+  --canvas: #eceff4;
+  --pane: #ffffff;
+  --field: #f0f2f6;
+  --selected: #eef1f6;
+  --hover: #f5f6f9;
+  --chip: #f0f2f6;
+  --bubble-in: #f0f2f6;
+  --bubble-out: #ffe3c7;
+  --bubble-out-foreground: #2a1500;
+  --bubble-out-meta: #7a4a14;
+  --muted-badge: #6b7385;
+  --muted-badge-foreground: #ffffff;
+  --background: var(--canvas);
+  --foreground: #14171f;
+  --card: var(--pane);
+  --card-foreground: #14171f;
+  --popover: var(--pane);
+  --popover-foreground: #14171f;
   --primary: #ff8904;
   --primary-foreground: #1a0f00;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
-  --muted: #f5f5f5;
-  --muted-foreground: #595959;
-  --accent: #ffedd5;
-  --accent-foreground: #171717;
-  --destructive: #c62828;
+  --secondary: var(--field);
+  --secondary-foreground: #14171f;
+  --muted: var(--field);
+  --muted-foreground: #596274;
+  --accent: var(--selected);
+  --accent-foreground: #14171f;
+  --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #e5e5e5;
-  --input: #d4d4d4;
-  --ring: #dd7a29;
+  --border: #e4e7ee;
+  --input: #8d95a5;
+  --ring: #c25e00;
   --link: #a34a00;
 }
 
+/* Clean dark: primary fills use a deep orange, orange text a lighter amber. */
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card: #141414;
-  --card-foreground: #ededed;
-  --popover: #141414;
-  --popover-foreground: #ededed;
-  --primary: #ff8904;
-  --primary-foreground: #1a0f00;
-  --secondary: #262626;
-  --secondary-foreground: #ededed;
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-  --accent: #33200d;
-  --accent-foreground: #ededed;
-  --destructive: #c62828;
-  --destructive-foreground: #ffffff;
-  --border: #2e2e2e;
-  --input: #3a3a3a;
-  --ring: #ff8904;
-  --link: #ff8904;
+  color-scheme: dark;
+  --canvas: #0c0e13;
+  --pane: #151820;
+  --field: #1f232d;
+  --selected: #242936;
+  --hover: #1b1f28;
+  --chip: #1f232d;
+  --bubble-in: #242835;
+  --bubble-out: #b4440a;
+  --bubble-out-foreground: #ffffff;
+  --bubble-out-meta: #ffe3cf;
+  --muted-badge: #4d5568;
+  --muted-badge-foreground: #ffffff;
+  --foreground: #eceef3;
+  --card-foreground: #eceef3;
+  --popover-foreground: #eceef3;
+  --primary: #b4440a;
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #eceef3;
+  --muted-foreground: #9ba2b0;
+  --accent-foreground: #eceef3;
+  --destructive: #ff8a80;
+  --destructive-foreground: #1a0505;
+  --border: #242833;
+  --input: #5f6778;
+  --ring: #ff9a3c;
+  --link: #ffb066;
 }
 
 @theme inline {
@@ -71,10 +92,25 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
+  --color-canvas: var(--canvas);
+  --color-pane: var(--pane);
+  --color-field: var(--field);
+  --color-selected: var(--selected);
+  --color-hover: var(--hover);
+  --color-chip: var(--chip);
+  --color-bubble-in: var(--bubble-in);
+  --color-bubble-out: var(--bubble-out);
+  --color-bubble-out-foreground: var(--bubble-out-foreground);
+  --color-bubble-out-meta: var(--bubble-out-meta);
+  --color-muted-badge: var(--muted-badge);
+  --color-muted-badge-foreground: var(--muted-badge-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: 0.625rem;
+  --radius-tile: 0.75rem;
+  --radius-pane: 1rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -83,7 +119,22 @@
   * {
     @apply border-border outline-ring/50;
   }
+  a,
+  button {
+    touch-action: manipulation;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

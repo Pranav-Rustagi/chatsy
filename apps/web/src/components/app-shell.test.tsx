@@ -98,3 +98,12 @@ it("keeps loading and error panes visible on mobile index routes", () => {
   );
   expect(screen.getByRole("status")).toHaveAttribute("data-pane-state");
 });
+
+it("shows the app logo linking to chats in the rail", () => {
+  segment.mockReturnValue(null);
+  renderShell();
+  expect(screen.getByRole("link", { name: "Chatsy" })).toHaveAttribute(
+    "href",
+    "/chats",
+  );
+});

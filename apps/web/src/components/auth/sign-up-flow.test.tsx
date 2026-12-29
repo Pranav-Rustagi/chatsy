@@ -50,6 +50,11 @@ describe("sign up", () => {
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
+  it("never submits credentials in the URL without JavaScript", () => {
+    const { container } = renderWithIntl(<SignUpFlow />);
+    expect(container.querySelector("form")).toHaveAttribute("method", "post");
+  });
+
   it("toggles password visibility", () => {
     renderWithIntl(<SignUpFlow />);
     const input = screen.getAllByLabelText(/^Password$/)[0];

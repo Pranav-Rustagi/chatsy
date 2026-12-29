@@ -24,8 +24,8 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
   return (
     <ul
       className={cn(
-        "flex gap-1 p-2",
-        bottom ? "flex-row" : "flex-col items-center",
+        "flex gap-1",
+        bottom ? "flex-row px-1 py-1.5" : "flex-col items-center gap-3",
       )}
     >
       {items.map(({ key, icon: Icon, ...rest }) => {
@@ -35,21 +35,31 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
           href !== undefined &&
           (pathname === href || pathname.startsWith(`${href}/`));
         const base = cn(
-          "inline-flex items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          bottom
-            ? "min-h-14 w-full min-w-0 flex-col gap-0.5 px-1 py-1"
-            : "size-12",
+          "group flex flex-col items-center gap-1 rounded-control text-[11.5px] leading-none font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+          bottom ? "min-h-14 w-full min-w-0 justify-center px-1" : "w-[68px]",
         );
-        const icon = <Icon className="size-6" aria-hidden />;
-        const caption = (text: string) =>
-          bottom && (
-            <span
-              className="max-w-full truncate text-[11px] leading-none"
+        const icon = (active: boolean) => (
+          <span
+            className={cn(
+              "flex items-center justify-center rounded-control transition-colors",
+              bottom ? "h-8 w-14" : "size-11",
+              active
+                ? "bg-primary text-primary-foreground"
+                : "group-hover:bg-hover",
+            )}
+          >
+            <Icon
+              className="size-[21px]"
+              strokeWidth={active ? 2.2 : 1.75}
               aria-hidden
-            >
-              {text}
-            </span>
-          );
+            />
+          </span>
+        );
+        const caption = (text: string) => (
+          <span className="max-w-full truncate" aria-hidden>
+            {text}
+          </span>
+        );
 
         return (
           <li key={key} className={cn(bottom && "min-w-0 flex-1")}>
@@ -62,12 +72,10 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       base,
-                      active
-                        ? "bg-primary text-primary-foreground"
-                        : "text-foreground hover:bg-accent",
+                      active ? "text-foreground" : "text-muted-foreground",
                     )}
                   >
-                    {icon}
+                    {icon(active)}
                     {caption(label)}
                   </Link>
                 </TooltipTrigger>
@@ -77,10 +85,15 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
                     role="link"
                     aria-disabled="true"
                     aria-label={t("comingSoonLabel", { name: label })}
-                    className={cn(base, "cursor-not-allowed opacity-50")}
+                    className={cn(
+                      base,
+                      "cursor-not-allowed text-muted-foreground opacity-60",
+                    )}
                   >
-                    {icon}
-                    {caption(t("comingSoonCaption", { name: label }))}
+                    {icon(false)}
+                    {caption(
+                      bottom ? t("comingSoonCaption", { name: label }) : label,
+                    )}
                   </span>
                 </TooltipTrigger>
               )}
