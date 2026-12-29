@@ -7,7 +7,7 @@ import {
   Torso,
   bubblePath,
   heads,
-} from "@/components/auth/brand-scene";
+} from "@/components/auth/scene-parts";
 
 export type StateKind = "lost" | "error" | "wave" | "desk";
 

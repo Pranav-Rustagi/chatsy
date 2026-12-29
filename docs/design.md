@@ -30,7 +30,7 @@ Rules:
 
 ## Auth screens
 
-- Desktop: a 1:1 split. Form on the left on `pane`, in a 25rem column centred vertically under the brand header. Brand side on the right on `canvas`: a large soft tint circle holding a flat illustration of five different people chatting (`public/images/auth-scene.svg`, the owner's own artwork recoloured to palette variables so it follows both themes), with floating message, delivered and typing cards, and the headline, no boxed panel. Mobile: one column under a slim brand header.
+- Desktop: a 1:1 split. Form on the left on `pane`, in a 25rem column centred vertically under the brand header. Brand side on the right on `canvas`: a large soft tint circle holding an original inline SVG illustration of five different people with their devices (`components/auth/brand-scene.tsx`, colours from palette variables so it follows both themes), with message bubbles beside their owners, the headline and the description, no boxed panel. Mobile: one column under a slim brand header.
 - Type: headings are 36px bold with tight tracking, descriptions 16px muted. Controls are 48px high; inputs and primary buttons are fully rounded (`rounded-pill`). Spacing: heading block to first field 32px, label to input 8px, input to hint 6px, field gap 20px, last field to button 24px.
 - The "New here" / "Already have an account" link sits under the primary button. Google sign-in is last in the form after an "or" divider.
 - Illustration shadows use the `shade` colour (olive-black in both themes). Skin, hair and a few clothing accents in the illustration are fixed natural colours in both themes; surfaces, bubbles and the other clothing use palette variables.
@@ -57,8 +57,8 @@ Everything uses tokens except two deliberate cases: the Google button (follows G
 ## Motion
 
 - Tokens in `globals.css`: `--ease-soft` (cubic-bezier 0.22, 1, 0.36, 1), `--duration-fast` 150ms (hover, press, focus), `--duration-base` 300ms (validation reveal), `--duration-slow` 600ms (entrance). Utilities: `animate-enter-up`, `animate-enter-scale`, `animate-reveal`, `animate-pop`, `animate-ping-once`; `.stagger` staggers the children of a form by 60ms.
-- The auth illustration loops slowly (dotted wires between people flow slowly; five bubbles pop in turn): cards float at different speeds, bubbles and phone messages pop in turn over a 10s cycle, typing dots and the voice waveform pulse, and the characters blink every few seconds.
-- Under `prefers-reduced-motion` entrances, transitions and UI animation collapse to 0.01ms with no delay. The illustration keeps a gentle version: a 1.5px float, opacity-only bubble pops, soft typing-dot pulses and blinking, with the dotted wires between people held still.
+- The auth illustration is alive: each person drifts slowly (up to about 10px horizontally and 8px vertically, 11 to 20s loops) and their bubbles and reactions move with them. Seven curved, elastic dotted links join each person to two or three others; their endpoints stay on the circle edges while the control points drift, so the lines flex like a network. A small dot travels along a link when a message is sent. Bubbles pop in turn over a 10s cycle, typing dots pulse and the characters blink. The loop pauses when the tab is hidden or the illustration is off screen. Circles keep at least 24px apart at the closest point of the drift (63px at rest); `brand-motion.test.ts` samples the loop.
+- Under `prefers-reduced-motion` entrances, transitions and UI animation collapse to 0.01ms with no delay. The illustration keeps a gentle version: people drift at about an eighth of the distance, bubble pops are opacity-only, typing dots and blinking stay soft, and the travelling dot is hidden.
 
 ## Accessibility
 
