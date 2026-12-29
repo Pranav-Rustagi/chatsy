@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LoginForm } from "@/components/auth/login-form";
+import { safeNext } from "@/lib/safe-next";
 
 export const instant = false;
 
@@ -12,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
-  return <LoginForm oauthFailed={error === "oauth"} />;
+  const { error, next } = await searchParams;
+  return <LoginForm oauthFailed={error === "oauth"} next={safeNext(next)} />;
 }

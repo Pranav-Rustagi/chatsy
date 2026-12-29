@@ -18,7 +18,13 @@ import { createClient } from "@/lib/supabase/client";
 
 type Field = "email" | "password";
 
-export function LoginForm({ oauthFailed }: { oauthFailed?: boolean }) {
+export function LoginForm({
+  oauthFailed,
+  next,
+}: {
+  oauthFailed?: boolean;
+  next?: string | null;
+}) {
   const t = useTranslations("auth");
   const router = useRouter();
   const message = useValidationMessage();
@@ -54,7 +60,7 @@ export function LoginForm({ oauthFailed }: { oauthFailed?: boolean }) {
         );
         setPending(false);
       } else {
-        router.push(postAuthRoute(data.user));
+        router.push(postAuthRoute(data.user, next));
       }
     } catch {
       setFormError(t("errors.notConfigured"));

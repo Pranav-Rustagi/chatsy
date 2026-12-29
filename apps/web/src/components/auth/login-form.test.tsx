@@ -99,6 +99,16 @@ describe("login", () => {
     });
   });
 
+  it("returns onboarded users to the requested page", async () => {
+    auth.signInWithPassword.mockResolvedValue({
+      data: { user: { user_metadata: { onboarded: true } } },
+      error: null,
+    });
+    renderWithIntl(<LoginForm next="/settings" />);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/settings"));
+  });
+
   it("starts Google OAuth with the callback redirect", async () => {
     auth.signInWithOAuth.mockResolvedValue({ error: null });
     renderWithIntl(<LoginForm />);
