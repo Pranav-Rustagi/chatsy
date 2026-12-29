@@ -37,7 +37,7 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
   const [resending, setResending] = useState(false);
   const [done, setDone] = useState(false);
   const [cooldown, restartCooldown] = useCooldown();
-  const verified = useRef(false);
+  const verifiedFor = useRef<string | undefined>(undefined);
 
   const set = (field: Field) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setValues((v) => ({ ...v, [field]: e.target.value }));
@@ -55,7 +55,8 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
     setPending(true);
     try {
       const auth = createClient().auth;
-      if (!verified.current) {
+      const key = `${parsed.data.email}\n${parsed.data.code}`;
+      if (verifiedFor.current !== key) {
         const { error: verifyError } = await auth.verifyOtp({
           email: parsed.data.email,
           token: parsed.data.code,
@@ -69,7 +70,13 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
           );
           return;
         }
-        verified.current = true;
+        verifiedFor.current = key;
+      }
+      const { data } = await auth.getUser();
+      if (data.user?.email?.toLowerCase() !== parsed.data.email.toLowerCase()) {
+        verifiedFor.current = undefined;
+        setFormError(t("errors.resetFailed"));
+        return;
       }
       const { error: updateError } = await auth.updateUser({
         password: parsed.data.password,

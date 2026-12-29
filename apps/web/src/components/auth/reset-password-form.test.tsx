@@ -6,6 +6,7 @@ import { renderWithIntl } from "@/test/intl";
 const auth = vi.hoisted(() => ({
   verifyOtp: vi.fn(),
   updateUser: vi.fn(),
+  getUser: vi.fn(),
   signOut: vi.fn(),
   resetPasswordForEmail: vi.fn(),
 }));
@@ -26,6 +27,7 @@ function fill(code = "123456", password = "abcdefg1", confirm = password) {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.useRealTimers();
+  auth.getUser.mockResolvedValue({ data: { user: { email: "a@b.co" } } });
 });
 
 describe("reset password", () => {
@@ -113,6 +115,44 @@ describe("reset password", () => {
     expect(await screen.findByText("Password updated")).toBeVisible();
     expect(auth.verifyOtp).toHaveBeenCalledTimes(1);
     expect(auth.updateUser).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["email", "Email", "c@d.co"],
+    ["code", "Reset code", "654321"],
+  ])(
+    "verifies again when the %s changes after a failed update",
+    async (_n, label, value) => {
+      auth.verifyOtp.mockResolvedValue({ error: null });
+      auth.updateUser.mockResolvedValueOnce({ error: { message: "weak" } });
+      renderWithIntl(<ResetPasswordForm email="a@b.co" />);
+      fill();
+      await waitFor(() => expect(auth.updateUser).toHaveBeenCalledTimes(1));
+      await waitFor(() =>
+        expect(
+          screen.getByRole("button", { name: "Reset password" }),
+        ).toBeEnabled(),
+      );
+      type(label, value);
+      if (label === "Email")
+        auth.getUser.mockResolvedValue({ data: { user: { email: value } } });
+      auth.updateUser.mockResolvedValue({ error: null });
+      auth.signOut.mockResolvedValue({ error: null });
+      fireEvent.click(screen.getByRole("button", { name: "Reset password" }));
+      expect(await screen.findByText("Password updated")).toBeVisible();
+      expect(auth.verifyOtp).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it("does not update a different signed-in account", async () => {
+    auth.verifyOtp.mockResolvedValue({ error: null });
+    auth.getUser.mockResolvedValue({ data: { user: { email: "x@y.co" } } });
+    renderWithIntl(<ResetPasswordForm email="a@b.co" />);
+    fill();
+    expect(
+      await screen.findByText(/That code is invalid or has expired/),
+    ).toBeVisible();
+    expect(auth.updateUser).not.toHaveBeenCalled();
   });
 
   it("enables resend only after the cooldown and restarts it", async () => {
