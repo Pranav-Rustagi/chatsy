@@ -1,5 +1,6 @@
 import { Settings } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { SignOutButton } from "@/components/sign-out-button";
 import { EmptyState } from "@/components/state-view";
 
 export default async function SettingsPage() {
@@ -14,7 +15,9 @@ export default async function SettingsPage() {
         icon={Settings}
         title={t("emptyTitle")}
         description={t("emptyDescription")}
-      />
+      >
+        <SignOutButton />
+      </EmptyState>
     </>
   );
 }
