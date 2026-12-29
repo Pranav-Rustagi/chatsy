@@ -35,7 +35,7 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
           href !== undefined &&
           (pathname === href || pathname.startsWith(`${href}/`));
         const base = cn(
-          "group flex flex-col items-center gap-1 rounded-control text-[11.5px] leading-none font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "group flex flex-col items-center gap-1 rounded-control text-[11.5px] leading-none font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
           bottom ? "min-h-14 w-full min-w-0 justify-center px-1" : "w-[68px]",
         );
         const icon = (active: boolean) => (
