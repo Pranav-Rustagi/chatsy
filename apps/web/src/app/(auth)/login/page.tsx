@@ -13,7 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; next?: string }>;
+  searchParams: Promise<{
+    error?: string | string[];
+    next?: string | string[];
+  }>;
 }) {
   const { error, next } = await searchParams;
   return <LoginForm oauthFailed={error === "oauth"} next={safeNext(next)} />;

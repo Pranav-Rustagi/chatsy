@@ -26,6 +26,7 @@ describe("safeNext", () => {
     ["a lookalike prefix", "/chatsevil"],
     ["a traversal out of the allowlist", "/chats/../login"],
     ["an auth callback", "/auth/callback"],
+    ["repeated parameters", ["/chats", "/requests"]],
   ])("rejects %s", (_, input) => {
     expect(safeNext(input)).toBeNull();
   });
