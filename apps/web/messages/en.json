@@ -32,11 +32,6 @@
     "title": "Page not found",
     "description": "This page does not exist or has moved."
   },
-  "login": {
-    "title": "Sign in",
-    "description": "Sign-in is coming soon.",
-    "continue": "Continue to chats"
-  },
   "chats": {
     "title": "Chats",
     "sidebarLabel": "Conversations",
@@ -109,7 +104,47 @@
       "generic": "Something went wrong. Try again.",
       "rateLimited": "Too many attempts. Wait a moment and try again.",
       "otpInvalid": "That code is invalid or has expired. Request a new one if needed.",
-      "notConfigured": "Sign-up is not available right now."
+      "notConfigured": "Authentication is not available right now.",
+      "loginFailed": "Incorrect email or password.",
+      "oauthFailed": "Google sign-in did not complete. Try again.",
+      "resetFailed": "That code is invalid or has expired, or the password could not be updated. Request a new code if needed."
+    },
+    "login": {
+      "title": "Welcome back",
+      "description": "Sign in to continue to Chatsy.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot password?",
+      "noAccount": "New here?",
+      "signUp": "Create an account",
+      "or": "or",
+      "google": "Continue with Google",
+      "googleStarting": "Redirecting…"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "description": "Enter your email and we will send a 6-digit code if an account exists.",
+      "submit": "Send code",
+      "submitting": "Sending…",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "description": "Enter the 6-digit code from your email and a new password.",
+      "code": "Reset code",
+      "newPassword": "New password",
+      "submit": "Reset password",
+      "submitting": "Resetting…",
+      "resend": "Resend code",
+      "resendIn": "Resend code in {seconds}s",
+      "resent": "If an account exists, we sent a new code.",
+      "successTitle": "Password updated",
+      "successDescription": "Your password was changed. Sign in with the new one.",
+      "signIn": "Go to sign in"
     }
+  },
+  "onboarding": {
+    "title": "Welcome to Chatsy",
+    "description": "Your account is ready. Setting up your profile is coming soon."
   }
 }

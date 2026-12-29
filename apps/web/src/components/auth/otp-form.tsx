@@ -3,15 +3,15 @@
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { FieldError } from "@/components/auth/field-error";
+import { useCooldown } from "@/components/auth/use-cooldown";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { OTP_LENGTH, otpSchema } from "@/lib/auth-schemas";
+import { postAuthRoute } from "@/lib/post-auth-route";
 import { createClient } from "@/lib/supabase/client";
-
-export const RESEND_COOLDOWN_SECONDS = 60;
 
 type Props = { email: string; onChangeEmail: () => void };
 
@@ -23,13 +23,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
   const [info, setInfo] = useState<string>();
   const [pending, setPending] = useState(false);
   const [resending, setResending] = useState(false);
-  const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS);
-
-  useEffect(() => {
-    if (cooldown <= 0) return;
-    const id = setTimeout(() => setCooldown((s) => s - 1), 1000);
-    return () => clearTimeout(id);
-  }, [cooldown]);
+  const [cooldown, restartCooldown] = useCooldown();
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -41,7 +35,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
     setError(undefined);
     setPending(true);
     try {
-      const { error: err } = await createClient().auth.verifyOtp({
+      const { data, error: err } = await createClient().auth.verifyOtp({
         email,
         token: code,
         type: "signup",
@@ -51,7 +45,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
           err.status === 429 ? t("errors.rateLimited") : t("errors.otpInvalid"),
         );
       } else {
-        router.push("/chats");
+        router.push(postAuthRoute(data.user));
       }
     } catch {
       setError(t("errors.notConfigured"));
@@ -78,7 +72,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
       } else {
         setCode("");
         setInfo(t("otp.resent"));
-        setCooldown(RESEND_COOLDOWN_SECONDS);
+        restartCooldown();
       }
     } catch {
       setError(t("errors.notConfigured"));

@@ -127,12 +127,18 @@ describe("otp verification", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("redirects after a correct code", async () => {
+  it.each([
+    [{}, "/onboarding"],
+    [{ onboarded: true }, "/chats"],
+  ])("redirects after a correct code (%j)", async (metadata, route) => {
     await reachOtp();
-    auth.verifyOtp.mockResolvedValue({ error: null });
+    auth.verifyOtp.mockResolvedValue({
+      data: { user: { user_metadata: metadata } },
+      error: null,
+    });
     type("Verification code", "123456");
     fireEvent.click(screen.getByRole("button", { name: "Verify" }));
-    await waitFor(() => expect(push).toHaveBeenCalledWith("/chats"));
+    await waitFor(() => expect(push).toHaveBeenCalledWith(route));
     expect(auth.verifyOtp).toHaveBeenCalledWith({
       email: "a@b.co",
       token: "123456",
