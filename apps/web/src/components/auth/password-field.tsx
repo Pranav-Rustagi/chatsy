@@ -21,8 +21,10 @@ export function PasswordField({ label, error, hint, id, ...props }: Props) {
   const hintId = `${id}-hint`;
 
   return (
-    <div className="grid gap-1.5">
-      <Label htmlFor={id}>{label}</Label>
+    <div>
+      <Label htmlFor={id} className="mb-2">
+        {label}
+      </Label>
       <div className="relative">
         <Input
           {...props}
@@ -37,7 +39,7 @@ export function PasswordField({ label, error, hint, id, ...props }: Props) {
           type="button"
           variant="ghost"
           size="icon"
-          className="absolute top-1 right-1 size-9"
+          className="absolute top-0.5 right-0.5 size-11 rounded-full"
           aria-label={visible ? t("hidePassword") : t("showPassword")}
           aria-pressed={visible}
           onClick={() => setVisible((v) => !v)}
@@ -46,7 +48,7 @@ export function PasswordField({ label, error, hint, id, ...props }: Props) {
         </Button>
       </div>
       {hint ? (
-        <p id={hintId} className="text-xs text-muted-foreground">
+        <p id={hintId} className="mt-1.5 text-xs text-muted-foreground">
           {hint}
         </p>
       ) : null}

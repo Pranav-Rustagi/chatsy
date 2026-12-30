@@ -4,6 +4,7 @@ import { CircleCheck, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import { FieldError } from "@/components/auth/field-error";
 import { PasswordField } from "@/components/auth/password-field";
 import { useCooldown } from "@/components/auth/use-cooldown";
@@ -117,15 +118,25 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
 
   if (done) {
     return (
-      <div className="grid gap-3 text-center">
-        <CircleCheck className="mx-auto size-10 text-link" aria-hidden />
-        <h1 className="text-2xl font-semibold" tabIndex={-1} ref={focus}>
+      <div className="stagger grid gap-5">
+        <span className="relative flex size-14 animate-pop items-center justify-center rounded-full bg-tint text-primary">
+          <span
+            aria-hidden
+            className="absolute inset-0 animate-ping-once rounded-full border-2 border-tint-border"
+          />
+          <CircleCheck className="size-7" aria-hidden />
+        </span>
+        <h1
+          className="text-4xl leading-[1.1] font-bold tracking-tight text-balance"
+          tabIndex={-1}
+          ref={focus}
+        >
           {t("reset.successTitle")}
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base leading-relaxed text-muted-foreground">
           {t("reset.successDescription")}
         </p>
-        <Button asChild>
+        <Button asChild size="lg" className="mt-2">
           <Link href="/login">{t("reset.signIn")}</Link>
         </Button>
       </div>
@@ -133,15 +144,20 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-3">
-      <div className="mb-2 grid gap-1">
-        <h1 className="text-2xl font-semibold">{t("reset.title")}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t("reset.description")}
-        </p>
-      </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor="email">{t("fields.email")}</Label>
+    <form
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+      className="stagger grid gap-5"
+    >
+      <AuthHeading
+        title={t("reset.title")}
+        description={t("reset.description")}
+      />
+      <div>
+        <Label htmlFor="email" className="mb-2">
+          {t("fields.email")}
+        </Label>
         <Input
           id="email"
           name="email"
@@ -156,8 +172,10 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
         />
         <FieldError id="email-error" message={errors.email} />
       </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor="code">{t("reset.code")}</Label>
+      <div>
+        <Label htmlFor="code" className="mb-2">
+          {t("reset.code")}
+        </Label>
         <Input
           id="code"
           name="code"
@@ -198,16 +216,21 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
         disabled={pending}
         error={errors.confirmPassword}
       />
-      <FieldError id="form-error" message={formError} />
-      <p role="status" aria-live="polite" className="text-sm">
+      <FieldError
+        id="form-error"
+        message={formError}
+        className="not-empty:mt-0 empty:absolute"
+      />
+      <p role="status" aria-live="polite" className="text-sm empty:absolute">
         {info}
       </p>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" size="lg" className="mt-1" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {pending ? t("reset.submitting") : t("reset.submit")}
       </Button>
       <Button
         type="button"
+        size="lg"
         variant="outline"
         disabled={cooldown > 0 || resending || pending}
         onClick={resend}
@@ -216,8 +239,8 @@ export function ResetPasswordForm({ email: initialEmail }: { email?: string }) {
           ? t("reset.resendIn", { seconds: cooldown })
           : t("reset.resend")}
       </Button>
-      <p className="text-center text-sm">
-        <Link href="/login" className="font-medium text-foreground underline">
+      <p className="flex justify-center text-sm">
+        <Link href="/login" className="link inline-flex min-h-11 items-center">
           {t("forgot.back")}
         </Link>
       </p>

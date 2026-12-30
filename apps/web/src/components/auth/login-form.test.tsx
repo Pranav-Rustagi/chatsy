@@ -29,9 +29,9 @@ describe("login", () => {
     renderWithIntl(<LoginForm />);
     submit("nope", "");
     expect(
-      await screen.findByText("Enter a valid email address."),
+      await screen.findByText("Enter a valid email address"),
     ).toBeVisible();
-    expect(screen.getByText("Enter a password.")).toBeVisible();
+    expect(screen.getByText("Enter a password")).toBeVisible();
     expect(auth.signInWithPassword).not.toHaveBeenCalled();
   });
 
@@ -63,7 +63,7 @@ describe("login", () => {
     renderWithIntl(<LoginForm />);
     submit();
     expect(
-      await screen.findByText("Incorrect email or password."),
+      await screen.findByText("Incorrect email or password"),
     ).toBeVisible();
     expect(push).not.toHaveBeenCalled();
   });
@@ -76,9 +76,7 @@ describe("login", () => {
     renderWithIntl(<LoginForm />);
     submit();
     expect(
-      await screen.findByText(
-        "Too many attempts. Wait a moment and try again.",
-      ),
+      await screen.findByText("Too many attempts. Wait a moment and try again"),
     ).toBeVisible();
   });
 
@@ -130,12 +128,12 @@ describe("login", () => {
       screen.getByRole("button", { name: "Continue with Google" }),
     );
     expect(
-      await screen.findByText("Google sign-in did not complete. Try again."),
+      await screen.findByText("Google sign-in did not complete. Try again"),
     ).toBeVisible();
     unmount();
     renderWithIntl(<LoginForm oauthFailed />);
     expect(
-      screen.getByText("Google sign-in did not complete. Try again."),
+      screen.getByText("Google sign-in did not complete. Try again"),
     ).toBeVisible();
   });
 });

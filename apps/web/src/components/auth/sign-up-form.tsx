@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import { FieldError } from "@/components/auth/field-error";
 import { PasswordField } from "@/components/auth/password-field";
 import { useValidationMessage } from "@/components/auth/use-validation-message";
@@ -73,15 +74,20 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
   const strengthKey = (["weak", "fair", "strong"] as const)[strength];
 
   return (
-    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-3">
-      <div className="mb-2 grid gap-1">
-        <h1 className="text-2xl font-semibold">{t("signUp.title")}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t("signUp.description")}
-        </p>
-      </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor="email">{t("fields.email")}</Label>
+    <form
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+      className="stagger grid gap-5"
+    >
+      <AuthHeading
+        title={t("signUp.title")}
+        description={t("signUp.description")}
+      />
+      <div>
+        <Label htmlFor="email" className="mb-2">
+          {t("fields.email")}
+        </Label>
         <Input
           id="email"
           name="email"
@@ -109,9 +115,9 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
       {values.password ? (
         <p
           className={cn(
-            "-mt-2 text-xs",
+            "-mt-3.5 text-xs",
             strength === 0 && "text-destructive",
-            strength === 2 && "text-link",
+            strength === 2 && "text-primary",
           )}
           aria-live="polite"
         >
@@ -127,14 +133,18 @@ export function SignUpForm({ onSent }: { onSent: (email: string) => void }) {
         disabled={pending}
         error={errors.confirmPassword}
       />
-      <FieldError id="form-error" message={formError} />
-      <Button type="submit" disabled={pending}>
+      <FieldError
+        id="form-error"
+        message={formError}
+        className="not-empty:mt-0 empty:absolute"
+      />
+      <Button type="submit" size="lg" className="mt-1" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {pending ? t("signUp.submitting") : t("signUp.submit")}
       </Button>
-      <p className="text-center text-sm text-muted-foreground">
-        {t("signUp.haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-foreground underline">
+      <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-sm text-muted-foreground">
+        {t("signUp.haveAccount")}
+        <Link href="/login" className="link inline-flex min-h-11 items-center">
           {t("signUp.signIn")}
         </Link>
       </p>

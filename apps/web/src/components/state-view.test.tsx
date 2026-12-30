@@ -11,12 +11,12 @@ import { renderWithIntl } from "@/test/intl";
 
 it("renders an empty state with title and description", () => {
   renderWithIntl(
-    <EmptyState title="Nothing here" description="Add something." />,
+    <EmptyState title="Nothing here" description="Add something" />,
   );
   expect(
     screen.getByRole("heading", { name: "Nothing here" }),
   ).toBeInTheDocument();
-  expect(screen.getByText("Add something.")).toBeInTheDocument();
+  expect(screen.getByText("Add something")).toBeInTheDocument();
 });
 
 it("announces errors and retries on click", () => {

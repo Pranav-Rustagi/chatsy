@@ -48,9 +48,9 @@ describe("reset password", () => {
   it("validates code and password rules without calling Supabase", async () => {
     renderWithIntl(<ResetPasswordForm email="a@b.co" />);
     fill("12", "abcdefgh", "other");
-    expect(await screen.findByText("Enter the 6-digit code.")).toBeVisible();
-    expect(screen.getByText("Include at least one number.")).toBeVisible();
-    expect(screen.getByText("Passwords do not match.")).toBeVisible();
+    expect(await screen.findByText("Enter the 6-digit code")).toBeVisible();
+    expect(screen.getByText("Include at least one number")).toBeVisible();
+    expect(screen.getByText("Passwords do not match")).toBeVisible();
     expect(auth.verifyOtp).not.toHaveBeenCalled();
   });
 
@@ -71,9 +71,7 @@ describe("reset password", () => {
     renderWithIntl(<ResetPasswordForm email="a@b.co" />);
     fill();
     expect(
-      await screen.findByText(
-        "Too many attempts. Wait a moment and try again.",
-      ),
+      await screen.findByText("Too many attempts. Wait a moment and try again"),
     ).toBeVisible();
   });
 
@@ -171,7 +169,7 @@ describe("reset password", () => {
       expect(auth.resetPasswordForEmail).toHaveBeenCalledWith("a@b.co"),
     );
     expect(
-      screen.getByText("If an account exists, we sent a new code."),
+      screen.getByText("If an account exists, we sent a new code"),
     ).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Resend code in 60s" }),

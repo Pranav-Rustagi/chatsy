@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import { FieldError } from "@/components/auth/field-error";
 import { useCooldown } from "@/components/auth/use-cooldown";
 import { Button } from "@/components/ui/button";
@@ -82,15 +83,20 @@ export function OtpForm({ email, onChangeEmail }: Props) {
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-3">
-      <div className="mb-2 grid gap-1">
-        <h1 className="text-2xl font-semibold">{t("otp.title")}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t("otp.description", { email })}
-        </p>
-      </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor="otp">{t("otp.label")}</Label>
+    <form
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+      className="stagger grid gap-5"
+    >
+      <AuthHeading
+        title={t("otp.title")}
+        description={t("otp.description", { email })}
+      />
+      <div>
+        <Label htmlFor="otp" className="mb-2">
+          {t("otp.label")}
+        </Label>
         <Input
           id="otp"
           name="otp"
@@ -108,16 +114,21 @@ export function OtpForm({ email, onChangeEmail }: Props) {
           className="pl-[0.5em] text-center font-mono text-lg tracking-[0.5em]"
         />
         <FieldError id="otp-error" message={error} />
-        <p role="status" aria-live="polite" className="text-sm">
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-1.5 text-sm empty:mt-0"
+        >
           {info}
         </p>
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" size="lg" className="mt-1" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {pending ? t("otp.submitting") : t("otp.submit")}
       </Button>
       <Button
         type="button"
+        size="lg"
         variant="outline"
         disabled={cooldown > 0 || resending || pending}
         onClick={resend}
@@ -128,6 +139,7 @@ export function OtpForm({ email, onChangeEmail }: Props) {
       </Button>
       <Button
         type="button"
+        size="lg"
         variant="link"
         disabled={pending}
         onClick={onChangeEmail}

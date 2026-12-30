@@ -1,13 +1,15 @@
-import type { LucideIcon } from "lucide-react";
-import { AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import {
+  StateIllustration,
+  type StateKind,
+} from "@/components/state-illustration";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 type EmptyStateProps = {
-  icon?: LucideIcon;
+  illustration?: StateKind;
   title: string;
   description?: string;
   className?: string;
@@ -15,7 +17,7 @@ type EmptyStateProps = {
 };
 
 export function EmptyState({
-  icon: Icon,
+  illustration,
   title,
   description,
   className,
@@ -28,10 +30,11 @@ export function EmptyState({
         className,
       )}
     >
-      {Icon && (
-        <span className="mb-2 flex size-[72px] items-center justify-center rounded-tile bg-muted text-muted-foreground">
-          <Icon className="size-8" strokeWidth={1.75} aria-hidden />
-        </span>
+      {illustration && (
+        <StateIllustration
+          kind={illustration}
+          className="mb-2 size-44 shrink-0 animate-enter-scale"
+        />
       )}
       <h2 className="text-base font-semibold">{title}</h2>
       {description && (
@@ -57,7 +60,7 @@ export function ErrorState({
   return (
     <div role="alert" data-pane-state className="flex flex-1 flex-col">
       <EmptyState
-        icon={AlertTriangle}
+        illustration="error"
         title={title ?? t("errors.generic")}
         description={description ?? t("errors.genericDescription")}
         className={className}

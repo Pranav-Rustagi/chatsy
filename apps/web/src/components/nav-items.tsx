@@ -45,7 +45,7 @@ export function NavItems({ bottom = false }: { bottom?: boolean }) {
               bottom ? "h-8 w-14" : "size-11",
               active
                 ? "bg-primary text-primary-foreground"
-                : "group-hover:bg-hover",
+                : "group-hover:bg-accent",
             )}
           >
             <Icon

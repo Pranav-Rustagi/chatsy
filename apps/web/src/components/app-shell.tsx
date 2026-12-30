@@ -38,7 +38,7 @@ export function AppShell({
       >
         <BrandLogo />
         <div className="flex-1">{rail}</div>
-        <ThemeToggle className="size-11 rounded-control text-muted-foreground hover:bg-hover" />
+        <ThemeToggle className="size-11 rounded-control text-muted-foreground hover:bg-accent" />
       </nav>
       <main className="group/shell flex min-h-0 min-w-0 flex-1 md:gap-3">
         <section

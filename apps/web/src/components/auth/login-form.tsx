@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import { FieldError } from "@/components/auth/field-error";
 import { GoogleButton } from "@/components/auth/google-button";
 import { PasswordField } from "@/components/auth/password-field";
@@ -69,15 +70,20 @@ export function LoginForm({
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-3">
-      <div className="mb-2 grid gap-1">
-        <h1 className="text-2xl font-semibold">{t("login.title")}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t("login.description")}
-        </p>
-      </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor="email">{t("fields.email")}</Label>
+    <form
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+      className="stagger grid gap-5"
+    >
+      <AuthHeading
+        title={t("login.title")}
+        description={t("login.description")}
+      />
+      <div>
+        <Label htmlFor="email" className="mb-2">
+          {t("fields.email")}
+        </Label>
         <Input
           id="email"
           name="email"
@@ -101,29 +107,35 @@ export function LoginForm({
         disabled={pending}
         error={errors.password}
       />
-      <div className="-mt-1 text-right text-sm">
+      <div className="-mt-2 flex justify-end text-sm">
         <Link
           href="/forgot-password"
-          className="font-medium text-foreground underline"
+          className="link -my-3 inline-flex min-h-11 items-center"
         >
           {t("login.forgot")}
         </Link>
       </div>
-      <FieldError id="form-error" message={formError} />
-      <Button type="submit" disabled={pending}>
+      <FieldError
+        id="form-error"
+        message={formError}
+        className="not-empty:mt-0 empty:absolute"
+      />
+      <Button type="submit" size="lg" className="mt-1" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {pending ? t("login.submitting") : t("login.submit")}
       </Button>
-      <p className="text-center text-xs text-muted-foreground">
-        {t("login.or")}
-      </p>
-      <GoogleButton disabled={pending} onError={setFormError} />
-      <p className="text-center text-sm text-muted-foreground">
-        {t("login.noAccount")}{" "}
-        <Link href="/signup" className="font-medium text-foreground underline">
+      <p className="-my-1 flex flex-wrap items-center justify-center gap-x-1.5 text-sm text-muted-foreground">
+        {t("login.noAccount")}
+        <Link href="/signup" className="link inline-flex min-h-11 items-center">
           {t("login.signUp")}
         </Link>
       </p>
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <span aria-hidden className="h-px flex-1 bg-border" />
+        {t("login.or")}
+        <span aria-hidden className="h-px flex-1 bg-border" />
+      </div>
+      <GoogleButton disabled={pending} onError={setFormError} />
     </form>
   );
 }

@@ -43,10 +43,10 @@ describe("sign up", () => {
     type("Confirm password", "other");
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
     expect(
-      await screen.findByText("Enter a valid email address."),
+      await screen.findByText("Enter a valid email address"),
     ).toBeVisible();
-    expect(screen.getByText("Use at least 8 characters.")).toBeVisible();
-    expect(screen.getByText("Passwords do not match.")).toBeVisible();
+    expect(screen.getByText("Use at least 8 characters")).toBeVisible();
+    expect(screen.getByText("Passwords do not match")).toBeVisible();
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
@@ -108,7 +108,7 @@ describe("otp verification", () => {
     await reachOtp();
     type("Verification code", "123");
     fireEvent.click(screen.getByRole("button", { name: "Verify" }));
-    expect(await screen.findByText("Enter the 6-digit code.")).toBeVisible();
+    expect(await screen.findByText("Enter the 6-digit code")).toBeVisible();
     expect(auth.verifyOtp).not.toHaveBeenCalled();
   });
 
@@ -121,7 +121,7 @@ describe("otp verification", () => {
     fireEvent.click(screen.getByRole("button", { name: "Verify" }));
     expect(
       await screen.findByText(
-        "That code is invalid or has expired. Request a new one if needed.",
+        "That code is invalid or has expired. Request a new one if needed",
       ),
     ).toBeVisible();
     expect(push).not.toHaveBeenCalled();
@@ -162,7 +162,7 @@ describe("otp verification", () => {
       type: "signup",
       email: "a@b.co",
     });
-    expect(screen.getByText("A new code was sent.")).toBeVisible();
+    expect(screen.getByText("A new code was sent")).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Resend code in 60s" }),
     ).toBeDisabled();

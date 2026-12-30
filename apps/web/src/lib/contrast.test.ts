@@ -37,44 +37,66 @@ function ratio(a: string, b: string) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// Documented exception: the bright light-mode orange fill (primary) is 2.4:1 against
-// the pane; buttons and badges are identified by their dark-ink text, not by fill edge.
-const pairs: [string, string, number][] = [
-  ["foreground", "background", 4.5],
-  ["foreground", "pane", 4.5],
-  ["foreground", "selected", 4.5],
-  ["foreground", "hover", 4.5],
-  ["card-foreground", "card", 4.5],
-  ["popover-foreground", "popover", 4.5],
-  ["primary-foreground", "primary", 4.5],
-  ["secondary-foreground", "secondary", 4.5],
-  ["accent-foreground", "accent", 4.5],
-  ["destructive-foreground", "destructive", 4.5],
-  ["destructive", "pane", 4.5],
-  ["muted-foreground", "background", 4.5],
-  ["muted-foreground", "pane", 4.5],
-  ["muted-foreground", "field", 4.5],
-  ["muted-foreground", "selected", 4.5],
-  ["muted-foreground", "hover", 4.5],
-  ["link", "background", 4.5],
-  ["link", "pane", 4.5],
-  ["link", "selected", 4.5],
-  ["bubble-out-foreground", "bubble-out", 4.5],
-  ["bubble-out-meta", "bubble-out", 4.5],
-  ["foreground", "bubble-in", 4.5],
-  ["foreground", "chip", 4.5],
-  ["muted-badge-foreground", "muted-badge", 4.5],
-  ["ring", "pane", 3],
-  ["ring", "background", 3],
-  ["input", "pane", 3],
+const text: [string, string][] = [
+  ["ink", "canvas"],
+  ["ink", "pane"],
+  ["ink", "tint"],
+  ["ink", "tint-border"],
+  ["ink-muted", "canvas"],
+  ["ink-muted", "pane"],
+  ["ink-muted", "tint"],
+  ["fill", "canvas"],
+  ["fill", "pane"],
+  ["fill", "tint"],
+  ["fill-ink", "fill"],
+  ["fill-ink", "fill-hover"],
+  ["fill-ink", "fill-active"],
+  ["pill-ink", "focus"],
+  ["avatar-ink", "avatar"],
+  ["danger", "canvas"],
+  ["danger", "pane"],
+  ["danger-ink", "danger"],
+];
+
+const nonText: [string, string][] = [
+  ["input-border", "pane"],
+  ["input-border", "canvas"],
+  ["focus", "pane"],
+  ["focus", "canvas"],
+  ["fill", "pane"],
+];
+
+const roles = [
+  "canvas",
+  "pane",
+  "divider",
+  "input-border",
+  "ink",
+  "ink-muted",
+  "fill",
+  "fill-hover",
+  "fill-active",
+  "focus",
+  "avatar",
+  "tint",
+  "tint-border",
 ];
 
 describe.each([
   ["light", ":root"],
   ["dark", "\\.dark"],
-])("%s theme contrast", (_, selector) => {
+])("%s theme", (_, selector) => {
   const t = resolved(selector);
-  it.each(pairs)("%s on %s is at least %d:1", (fg, bg, min) => {
-    expect(ratio(t[fg], t[bg])).toBeGreaterThanOrEqual(min);
+
+  it.each(text)("%s text on %s is at least 4.5:1", (fg, bg) => {
+    expect(ratio(t[fg], t[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(nonText)("%s against %s is at least 3:1", (fg, bg) => {
+    expect(ratio(t[fg], t[bg])).toBeGreaterThanOrEqual(3);
+  });
+
+  it("keeps every role colour distinct", () => {
+    expect(new Set(roles.map((r) => t[r])).size).toBe(roles.length);
   });
 });

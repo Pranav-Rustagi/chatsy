@@ -1,4 +1,3 @@
-import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/state-view";
 
@@ -7,7 +6,7 @@ export default async function ChatsPage() {
 
   return (
     <EmptyState
-      icon={MessageCircle}
+      illustration="wave"
       title={t("selectTitle")}
       description={t("selectDescription")}
     />
