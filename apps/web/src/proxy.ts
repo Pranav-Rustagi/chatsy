@@ -10,27 +10,21 @@ export async function proxy(request: NextRequest) {
 
   try {
     const env = getEnv();
-    const supabase = createServerClient(
-      env.NEXT_PUBLIC_SUPABASE_URL,
-      env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      {
-        cookies: {
-          getAll: () => request.cookies.getAll(),
-          setAll: (items, headers) => {
-            items.forEach(({ name, value }) =>
-              request.cookies.set(name, value),
-            );
-            response = NextResponse.next({ request });
-            items.forEach(({ name, value, options }) =>
-              response.cookies.set(name, value, options),
-            );
-            Object.entries(headers).forEach(([key, value]) =>
-              response.headers.set(key, value),
-            );
-          },
+    const supabase = createServerClient(env.url, env.key, {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (items, headers) => {
+          items.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          items.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
+          Object.entries(headers).forEach(([key, value]) =>
+            response.headers.set(key, value),
+          );
         },
       },
-    );
+    });
     user = (await supabase.auth.getUser()).data.user;
   } catch {
     user = null;

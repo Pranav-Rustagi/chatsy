@@ -40,7 +40,7 @@ GitHub Actions runs lint, format check, tests and build on pull requests and pus
 
 ## Authentication
 
-Sign-up, sign-in, Google sign-in and password recovery use Supabase Auth. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (validated in `apps/web/src/lib/env.ts`). The app builds and tests run without real keys; the auth screens show an error until they are set.
+Sign-up, sign-in, Google sign-in and password recovery use Supabase Auth. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (validated in `apps/web/src/lib/env.ts`). Both values are in the Supabase Dashboard: the project URL and the publishable key (the `sb_publishable_...` value) under Project Settings, API Keys (the Connect dialog shows them too). The older name `NEXT_PUBLIC_SUPABASE_ANON_KEY` is still accepted; the publishable name wins when both are set. When a variable is missing or invalid, the server log or browser console names it (never its value) next to the localized error in the auth screens. The app builds and tests run without real keys; the auth screens show an error until they are set.
 
 Sign-up and password recovery expect a six-digit code by email, so configure the Supabase project first (Dashboard, Authentication):
 
