@@ -15,7 +15,7 @@ const buttonVariants = cva(
         outline:
           "border border-input bg-secondary text-foreground hover:bg-tint-border active:bg-tint-border",
         google:
-          "border border-[#747775] bg-white text-[#1f1f1f] hover:bg-[#eeeeee] active:bg-[#e6e6e6] focus-visible:border-[#747775] focus-visible:bg-[#e6e6e6]",
+          "border border-[#747775] bg-white text-[#1f1f1f] hover:bg-[#eeeeee] active:bg-[#e6e6e6] focus-visible:border-[#1f1f1f] focus-visible:bg-[#eeeeee] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",

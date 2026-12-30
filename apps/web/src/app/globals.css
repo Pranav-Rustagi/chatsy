@@ -239,7 +239,8 @@
   .scene-heart {
     transform-box: fill-box;
     transform-origin: center;
-    animation: scene-seq var(--t, 10s) var(--ease-soft) var(--d, 0s) infinite;
+    animation: scene-seq var(--t, 10s) var(--ease-soft) var(--d, 0s) infinite
+      backwards;
   }
   .scene-heart {
     animation-name: scene-heart;
@@ -377,77 +378,15 @@
   }
 }
 
-@keyframes scene-float-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-1.5px);
-  }
-}
-@keyframes scene-fade {
-  0% {
-    opacity: 0;
-  }
-  8%,
-  86% {
-    opacity: 1;
-  }
-  95%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes scene-dot-soft {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes scene-hand-soft {
-  0%,
-  100% {
-    transform: rotate(-2deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .scene-float,
   .scene-seq,
   .scene-heart,
   .scene-dot,
   .scene-wave,
+  .scene-wire path,
   .scene-hand,
   .scene-blink {
-    animation-iteration-count: infinite !important;
-    animation-delay: var(--d, 0s) !important;
-  }
-  .scene-float {
-    animation-name: scene-float-soft;
-    animation-duration: 8s !important;
-  }
-  .scene-seq,
-  .scene-heart {
-    animation-name: scene-fade;
-    animation-duration: var(--t, 10s) !important;
-  }
-  .scene-dot,
-  .scene-wave {
-    animation-name: scene-dot-soft;
-    animation-duration: 1.6s !important;
-  }
-  .scene-hand {
-    animation-name: scene-hand-soft;
-    animation-duration: 3s !important;
-  }
-  .scene-blink {
-    animation-duration: 5s !important;
+    animation: none !important;
   }
 }

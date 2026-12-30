@@ -27,17 +27,14 @@ describe("motion", () => {
 });
 
 describe("scene motion under reduced motion", () => {
-  it("keeps a gentle, opacity-led version of the illustration loops", () => {
-    for (const name of [
-      "scene-float-soft",
-      "scene-fade",
-      "scene-dot-soft",
-      "scene-hand-soft",
-    ]) {
-      expect(css).toContain(`@keyframes ${name}`);
-    }
+  it("stops every illustration loop and leaves the settled layout", () => {
     expect(css).toMatch(
-      /\.scene-seq,\s*\.scene-heart\s*{[^}]*animation-name:\s*scene-fade/,
+      /@media \(prefers-reduced-motion: reduce\) {\s*\.scene-float,[^}]*\.scene-blink\s*{\s*animation:\s*none !important/,
     );
+    expect(css).not.toContain("infinite !important");
+  });
+
+  it("hides sequenced bubbles during their delay", () => {
+    expect(css).toMatch(/scene-seq var\(--t, 10s\)[^;]*infinite\s+backwards/);
   });
 });

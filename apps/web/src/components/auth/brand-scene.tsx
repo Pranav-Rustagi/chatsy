@@ -168,10 +168,9 @@ export function BrandScene({ className }: { className?: string }) {
     const origin = performance.now();
     const draw = (now: number) => {
       const time = (now - origin) / 1000;
-      const scale = reduce.matches ? 0.12 : 1;
       const pos = {} as Record<PersonId, Point>;
       for (const id of order) {
-        const o = offset(id, time, scale);
+        const o = offset(id, time);
         pos[id] = { x: anchors[id].x + o.x, y: anchors[id].y + o.y };
         nodes[id]?.setAttribute(
           "transform",
@@ -184,9 +183,9 @@ export function BrandScene({ className }: { className?: string }) {
         return g;
       });
       const loop = time % LOOP;
-      const send = reduce.matches
-        ? undefined
-        : sends.find((s) => loop >= s.at && loop < s.at + SEND_DURATION);
+      const send = sends.find(
+        (s) => loop >= s.at && loop < s.at + SEND_DURATION,
+      );
       const el = dot.current;
       if (el) {
         if (send) {
@@ -215,7 +214,11 @@ export function BrandScene({ className }: { className?: string }) {
     };
     const run = () => {
       cancelAnimationFrame(frame);
-      if (visible && document.visibilityState === "visible") {
+      if (
+        !reduce.matches &&
+        visible &&
+        document.visibilityState === "visible"
+      ) {
         frame = requestAnimationFrame(draw);
       }
     };
@@ -225,11 +228,13 @@ export function BrandScene({ className }: { className?: string }) {
     });
     io.observe(svg);
     document.addEventListener("visibilitychange", run);
+    reduce.addEventListener("change", run);
     run();
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
       document.removeEventListener("visibilitychange", run);
+      reduce.removeEventListener("change", run);
     };
   }, []);
   return (
