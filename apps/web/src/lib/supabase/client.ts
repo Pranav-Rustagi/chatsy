@@ -3,8 +3,5 @@ import { getEnv } from "@/lib/env";
 
 export function createClient() {
   const env = getEnv();
-  return createBrowserClient(
-    env.NEXT_PUBLIC_SUPABASE_URL,
-    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
+  return createBrowserClient(env.url, env.key);
 }
